@@ -18,7 +18,7 @@ import { UserCircleIcon } from "@phosphor-icons/react/dist/csr/UserCircle";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLogo, BrandMark } from "@/components/brand-mark";
 import { NavigationLink } from "@/components/navigation-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -78,8 +78,7 @@ export function DesktopSidebar({ email }: { email?: string }) {
     <aside className="fade-in app-sidebar fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col lg:flex">
       <div className="flex h-[72px] shrink-0 items-center px-6">
         <NavigationLink href="/dashboard" aria-label="Mín fjármál — fara á yfirlit" className="focus-ring flex items-center gap-3 rounded-lg">
-          <BrandMark />
-          <span className="product-wordmark text-[21px]">Mín fjármál</span>
+          <BrandLogo height={46} />
         </NavigationLink>
       </div>
       <nav aria-label="Aðalvalmynd" className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 py-5">

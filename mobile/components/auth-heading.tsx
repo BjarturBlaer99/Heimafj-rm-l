@@ -4,15 +4,15 @@ import { BrandMark } from '@/components/brand-mark';
 import { Fonts } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
-/* Website auth form header (components/auth-form.module.css): uppercase
- * "Mín fjármál" eyebrow, Georgia title, muted description. */
+/* Website auth form header (components/auth-form.module.css): logo, Georgia
+ * title and muted description. The website's "Mín fjármál" eyebrow is left out
+ * here because the logo directly above already spells the name. */
 export function AuthHeading({ description, title }: { title: string; description?: string }) {
   const { colors } = useAppTheme();
   return (
     <View style={styles.wrapper}>
-      <BrandMark />
+      <BrandMark size={44} />
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textSecondary }]}>Mín fjármál</Text>
         <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{title}</Text>
         {description ? <Text style={[styles.description, { color: colors.textSecondary }]}>{description}</Text> : null}
       </View>
@@ -44,7 +44,6 @@ export function AuthLink({ align = 'center', disabled, label, onPress }: { label
 
 const styles = StyleSheet.create({
   wrapper: { gap: 36 },
-  eyebrow: { fontSize: 10, fontWeight: '600', letterSpacing: 1.2, marginBottom: 14, textTransform: 'uppercase' },
   title: { fontFamily: Fonts?.serif, fontSize: 34, fontWeight: '400', letterSpacing: -1.2, lineHeight: 39 },
   description: { fontSize: 14, lineHeight: 25, marginTop: 14 },
   alternative: { alignItems: 'center', borderTopWidth: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 4, paddingTop: 19 },
