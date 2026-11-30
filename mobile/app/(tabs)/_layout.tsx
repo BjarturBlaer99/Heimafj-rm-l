@@ -9,8 +9,9 @@ import { useAppTheme } from '@/hooks/use-app-theme';
 
 type PhosphorIcon = ComponentType<{ color?: string; size?: number; weight?: 'regular' | 'fill' }>;
 
-/* Website mobile nav (components/app-nav.tsx): 21px Phosphor icon, filled when
- * active, inside a 40x28 pill tinted accent/10. */
+/* Web and Android tab bar (iPhone uses the native Liquid Glass bar in
+ * _layout.ios.tsx). Matches the website's mobile nav (components/app-nav.tsx):
+ * 21px Phosphor icon, filled when active, inside a 40x28 pill tinted accent/10. */
 function TabIcon({ Icon, color, focused }: { Icon: PhosphorIcon; color: string; focused: boolean }) {
   const { colors } = useAppTheme();
   return (
@@ -23,6 +24,7 @@ function TabIcon({ Icon, color, focused }: { Icon: PhosphorIcon; color: string; 
 export default function TabLayout() {
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const bottomGap = insets.bottom > 0 ? Math.max(insets.bottom - 14, 8) : 6;
   const icon = (Icon: PhosphorIcon) =>
     function renderIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
       return <TabIcon Icon={Icon} color={String(color)} focused={focused} />;
@@ -41,8 +43,9 @@ export default function TabLayout() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: 1,
-          height: 68 + insets.bottom,
-          paddingBottom: Math.max(insets.bottom, 6),
+          // Only part of the home-indicator inset is needed below the labels.
+          height: 62 + bottomGap,
+          paddingBottom: bottomGap,
           paddingTop: 6,
         },
       }}>
