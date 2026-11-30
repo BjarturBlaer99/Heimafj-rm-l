@@ -15,7 +15,7 @@ export default async function AnalyticsPage() {
 
   return (
     <>
-      <PageHeader title="Greining" description="Berðu saman tekjur, útgjöld og framlög í sparnað yfir tíma." />
+      <PageHeader title="Greining" description="Tekjur, útgjöld og sparnaður yfir tíma." />
       <div className="grid gap-5">
         <Card>
           <SectionHeader title="Tekjur og útgjöld" description="Þróun síðustu átta mánaða." />

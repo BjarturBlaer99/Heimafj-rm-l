@@ -13,5 +13,8 @@ next-*.err.log
 design-*.log
 tsconfig.tsbuildinfo
 
+# Claude Code local settings
+.claude/
+
 # A private mailbox is visible in this local test handoff screenshot.
 docs/qa/2026-10-07/signup-handoff.jpg
