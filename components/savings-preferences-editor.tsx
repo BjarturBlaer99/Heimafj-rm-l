@@ -37,9 +37,9 @@ export function SavingsPreferencesEditor({ preferences, buckets }: { preferences
   return (
     <section className={styles.panel} id="savings-preferences" aria-labelledby="savings-preferences-heading" data-scroll-reveal>
       <div className={styles.heading}>
-        <h2 id="savings-preferences-heading">Sparnaður á þinn hátt</h2>
+        <h2 id="savings-preferences-heading">Röðun og skipting sparnaðar</h2>
         <p>Röð flokka og hvað telst með í húsnæðissparnaði og markmiðinu.</p>
-        <p>Ef þú átt húsnæði geturðu tekið hakið af séreignarsparnaði.</p>
+        <p>Ef séreignarsparnaðurinn er ekki ætlaður til íbúðarkaupa geturðu tekið hann úr húsnæðissparnaði. Hann telst áfram með í heildarsparnaði.</p>
       </div>
       <ActionForm action={saveSavingsPreferences}>
         <input type="hidden" name="preferences" value={JSON.stringify(draft)} />
