@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandMark } from '@/components/brand-mark';
+import { AuthAlternative, AuthHeading, AuthLink } from '@/components/auth-heading';
 import { FadeInView } from '@/components/fade-in-view';
 import { AppButton } from '@/components/ui/app-button';
 import { AuthField } from '@/components/ui/auth-field';
@@ -66,13 +65,7 @@ export default function SignUpScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
           <FadeInView style={styles.form}>
-            <BrandMark />
-            <View style={styles.heading}>
-              <Text style={[styles.title, { color: colors.text }]}>Stofnaðu aðgang</Text>
-              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-                Búðu til öruggan aðgang fyrir appið.
-              </Text>
-            </View>
+            <AuthHeading title="Stofna aðgang" description="Sláðu inn nafnið þitt og netfang og veldu lykilorð." />
             {configurationError || errorMessage ? (
               <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.validation, { color: colors.negative }]}>{configurationError || errorMessage}</Text>
             ) : null}
@@ -127,17 +120,8 @@ export default function SignUpScreen() {
               ) : null}
             </View>
             <AppButton disabled={!valid || Boolean(configurationError) || confirmationSent} label="Stofna aðgang" loading={loading} onPress={signUp} />
-            <Pressable accessibilityRole="link" onPress={() => { void openPublicLink('privacy').catch((error) => setErrorMessage(error.message)); }} style={{ minHeight: 44, justifyContent: 'center' }}>
-              <Text style={[styles.validation, { color: colors.primary, textAlign: 'center', lineHeight: 20 }]}>Lestu hvernig farið er með gögnin þín í persónuverndarstefnunni.</Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              disabled={loading}
-              onPress={() => router.replace('/sign-in')}
-              style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}>
-              <Text style={[styles.secondaryText, { color: colors.textSecondary }]}>Ertu með aðgang? </Text>
-              <Text style={[styles.secondaryLink, { color: colors.primary }]}>Til baka í innskráningu</Text>
-            </Pressable>
+            <AuthLink label="Hvernig farið er með gögnin: persónuverndarstefna" onPress={() => { void openPublicLink('privacy').catch((error) => setErrorMessage(error.message)); }} />
+            <AuthAlternative disabled={loading} prompt="Þegar með aðgang?" label="Innskráning" onPress={() => router.replace('/sign-in')} />
           </FadeInView>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -149,14 +133,8 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   flex: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 22, paddingVertical: 28 },
-  form: { alignSelf: 'center', gap: 22, maxWidth: 440, width: '100%' },
-  heading: { gap: 8 },
-  title: { fontSize: 30, fontWeight: '900', letterSpacing: 0 },
-  subtitle: { fontSize: 15, lineHeight: 22 },
-  fields: { gap: 14 },
-  validation: { fontSize: 12, fontWeight: '700', marginTop: -6 },
-  secondaryAction: { alignItems: 'center', flexDirection: 'row', justifyContent: 'center', paddingVertical: 8 },
-  secondaryText: { fontSize: 14 },
-  secondaryLink: { fontSize: 14, fontWeight: '800' },
-  pressed: { opacity: 0.55 },
+  form: { alignSelf: 'center', gap: 24, maxWidth: 440, width: '100%' },
+  subtitle: { fontSize: 14, lineHeight: 22 },
+  fields: { gap: 20 },
+  validation: { fontSize: 12, lineHeight: 20, marginTop: -8 },
 });

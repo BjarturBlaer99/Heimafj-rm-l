@@ -1,12 +1,14 @@
 import { forwardRef } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps, View } from 'react-native';
 
+import { Radius } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
 type AuthFieldProps = TextInputProps & {
   label: string;
 };
 
+/* Website auth form fields: 13px medium label, 48px input, line/20 border, 8px radius. */
 export const AuthField = forwardRef<TextInputInstance, AuthFieldProps>(function AuthField(
   { label, style, ...props },
   ref,
@@ -19,11 +21,11 @@ export const AuthField = forwardRef<TextInputInstance, AuthFieldProps>(function 
       <TextInput
         ref={ref}
         accessibilityLabel={label}
-        placeholderTextColor={colors.textSecondary}
+        placeholderTextColor={colors.textMuted}
         selectionColor={colors.primary}
         style={[
           styles.input,
-          { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text },
+          { backgroundColor: colors.surface, borderColor: colors.borderStrong, color: colors.text },
           style,
         ]}
         {...props}
@@ -34,17 +36,18 @@ export const AuthField = forwardRef<TextInputInstance, AuthFieldProps>(function 
 
 const styles = StyleSheet.create({
   wrapper: {
-    gap: 7,
+    gap: 8,
   },
   label: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
+    opacity: 0.8,
   },
   input: {
-    borderRadius: 8,
+    borderRadius: Radius.card - 2,
     borderWidth: 1,
     fontSize: 16,
-    height: 52,
-    paddingHorizontal: 15,
+    height: 48,
+    paddingHorizontal: 14,
   },
 });

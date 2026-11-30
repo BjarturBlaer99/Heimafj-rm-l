@@ -2,7 +2,7 @@ import { Redirect, router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandMark } from '@/components/brand-mark';
+import { AuthHeading } from '@/components/auth-heading';
 import { AppButton } from '@/components/ui/app-button';
 import { useAppTheme } from '@/hooks/use-app-theme';
 import { INVALID_AUTH_LINK } from '@/lib/auth-links';
@@ -18,10 +18,7 @@ export default function AuthCallbackScreen() {
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <BrandMark />
-        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
-          {processing ? 'Staðfesti hlekkinn' : 'Ekki tókst að opna hlekkinn'}
-        </Text>
+        <AuthHeading title={processing ? 'Staðfesti tengilinn' : 'Ekki tókst að opna tengilinn'} />
         {processing ? <ActivityIndicator accessibilityLabel="Staðfesti innskráningu" color={colors.primary} /> : (
           <>
             <Text accessibilityRole="alert" style={[styles.body, { color: colors.textSecondary }]}>
@@ -38,6 +35,5 @@ export default function AuthCallbackScreen() {
 const styles = StyleSheet.create({
   page: { flex: 1, justifyContent: 'center', padding: 24 },
   content: { alignSelf: 'center', gap: 22, maxWidth: 440, width: '100%' },
-  title: { fontSize: 28, fontWeight: '900' },
-  body: { fontSize: 15, lineHeight: 23 },
+  body: { fontSize: 14, lineHeight: 22 },
 });

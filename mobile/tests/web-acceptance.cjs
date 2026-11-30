@@ -275,7 +275,7 @@ async function main() {
     await check('sign-in opens the dashboard with this account\'s totals only', async () => {
       await page.locator('input[type="password"]').first().fill(password);
       await page.getByRole('button', { name: 'Innskráning' }).click();
-      await page.getByText('Fjármálin í dag').waitFor({ timeout: 20000 });
+      await page.getByText('Afkoma mánaðarins').waitFor({ timeout: 20000 });
       await page.getByText('820.000 kr.').first().waitFor({ timeout: 20000 });
       const text = await bodyText();
       assert.match(text, /12\.840 kr\./);
@@ -285,7 +285,7 @@ async function main() {
 
     await check('reload restores the session (web analogue of a cold restart)', async () => {
       await page.reload();
-      await page.getByText('Fjármálin í dag').waitFor({ timeout: 20000 });
+      await page.getByText('Afkoma mánaðarins').waitFor({ timeout: 20000 });
       assert.doesNotMatch(await bodyText(), /Velkomin aftur/);
     });
 

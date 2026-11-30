@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FadeInView } from '@/components/fade-in-view';
 import { Screen } from '@/components/screen';
@@ -7,7 +7,11 @@ import { EditableSavingsBucket, savingsBucketDefaults, SavingsBucketEditor, Savi
 import { AppButton } from '@/components/ui/app-button';
 import { AppCard } from '@/components/ui/app-card';
 import { InlineNotice } from '@/components/ui/finance-form';
-import { IconSymbol } from '@/components/ui/icon-symbol';
+import { HeaderAction } from '@/components/ui/header-action';
+import { CaretRightIcon } from '@/components/ui/icons';
+import { MetricRow } from '@/components/ui/metric-card';
+import { PageHeader } from '@/components/ui/page-header';
+import { SectionHeader } from '@/components/ui/section-header';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state-view';
 import { useAppTheme } from '@/hooks/use-app-theme';
 import { useRefreshableData } from '@/hooks/use-refreshable-data';
@@ -35,47 +39,40 @@ export default function SavingsScreen() {
 
   return (
     <>
-      <Screen onRefresh={refresh} refreshing={refreshing}>
-        <View style={styles.heading}>
-          <Text style={[styles.title, { color: colors.text }]}>Sparnaður</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Staðan þín og næstu markmið.</Text>
-        </View>
-        <FadeInView>
-          <AppCard style={[styles.hero, { backgroundColor: colors.primary }]}>
-            <View style={styles.heroIcon}><IconSymbol color="#FFFFFF" name="banknote.fill" size={24} weight="semibold" /></View>
-            <Text style={styles.heroLabel}>Heildarsparnaður</Text>
-            <Text adjustsFontSizeToFit numberOfLines={1} style={styles.heroValue}>{data ? formatISK(total) : '—'}</Text>
-            <Text style={styles.heroHint}>Samanlögð staða sparnaðarflokka</Text>
-          </AppCard>
-        </FadeInView>
+      <Screen title="Sparnaður" onRefresh={refresh} refreshing={refreshing}>
+        <PageHeader
+          title="Sparnaður"
+          description="Sparnaðurinn og hvað vantar upp á markmiðið."
+          divider
+          action={<HeaderAction label="Nýtt markmið" onPress={() => setEditingGoalId('new')} />}
+        />
         {error && data ? <InlineNotice message={error} /> : null}
         {loading && !data ? <AppCard><LoadingState /></AppCard> : error && !data ? <AppCard><ErrorState message={error} onRetry={retry} /></AppCard> : data ? (
           <>
-            <AppCard><Text style={[styles.subtitle, { color: colors.textSecondary }]}>Húsnæðissparnaður</Text><Text style={[styles.goalAmount, { color: colors.text }]}>{formatISK(housing)}</Text><Text style={[styles.subtitle, { color: colors.textSecondary }]}>Annar sparnaður: {formatISK(total - housing)}</Text></AppCard>
-            <AppButton label="Skipting sparnaðar" variant="secondary" onPress={() => setEditingPreferences(true)} />
+            <FadeInView>
+              <MetricRow label="Heildarsparnaður" value={formatISK(total)} detail={`${data.buckets.length} sparnaðarflokkar`} />
+              <MetricRow label="Húsnæðissparnaður" value={formatISK(housing)} detail={buckets.filter((bucket) => preferences.housing.includes(bucket.bucket_type)).map((bucket) => bucket.label).join(' og ') || 'Engir flokkar valdir'} />
+              <MetricRow label="Annar sparnaður" value={formatISK(total - housing)} detail="Sparnaður utan húsnæðisflokkanna" />
+            </FadeInView>
             <FadeInView delay={70} style={styles.section}>
-              <View style={styles.sectionHeading}>
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>Sparnaðarflokkar</Text>
-                <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Veldu flokk til að skrá framlag eða uppfæra stöðuna.</Text>
-              </View>
-              <View style={styles.bucketGrid}>
-                {buckets.map((bucket) => (
-                  <AppCard key={bucket.bucket_type} style={styles.bucketCard} accessibilityLabel={`${bucket.label}, ${formatISK(bucket.amount)}. Uppfæra stöðu.`} onPress={() => setEditingBucket(bucket)}>
-                    <View style={styles.bucketHeading}>
-                      <Text style={[styles.bucketLabel, { color: colors.textSecondary }]}>{bucket.label}</Text>
-                      <IconSymbol name="chevron.right" size={12} color={colors.textSecondary} />
-                    </View>
-                    <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.bucketValue, { color: colors.text }]}>{formatISK(bucket.amount)}</Text>
-                  </AppCard>
+              <SectionHeader title="Sparnaðarflokkar" subtitle="Veldu flokk til að skrá framlag eða leiðrétta stöðuna." actionLabel="Skipting" onAction={() => setEditingPreferences(true)} />
+              <View>
+                {buckets.map((bucket, index) => (
+                  <Pressable
+                    key={bucket.bucket_type}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${bucket.label}, ${formatISK(bucket.amount)}. Uppfæra stöðu.`}
+                    onPress={() => setEditingBucket(bucket)}
+                    style={({ pressed }) => [styles.bucketRow, { borderTopColor: colors.hairline }, index === 0 && styles.firstRow, pressed && { backgroundColor: colors.track }]}>
+                    <Text style={[styles.bucketLabel, { color: colors.text }]}>{bucket.label}</Text>
+                    <Text style={[styles.bucketValue, { color: colors.text }]}>{formatISK(bucket.amount)}</Text>
+                    <CaretRightIcon color={colors.textMuted} size={14} />
+                  </Pressable>
                 ))}
               </View>
             </FadeInView>
-            <FadeInView delay={140} style={styles.section}>
-              <View style={styles.sectionHeading}>
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>Markmið</Text>
-                <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Viðmið markmiða: {formatISK(goalBalance)} í völdum flokkum. Sama sparnaðarstaða er borin saman við hvert markmið.</Text>
-              </View>
-              <AppButton label="Nýtt sparnaðarmarkmið" onPress={() => setEditingGoalId('new')} />
+            <FadeInView delay={140} style={[styles.section, styles.ruled, { borderTopColor: colors.hairline }]}>
+              <SectionHeader title="Sparnaðarmarkmið" subtitle={`Viðmið: ${formatISK(goalBalance)} í völdum flokkum.`} />
               {data.goals.length ? (
                 <View style={styles.goalList}>
                   {data.goals.map((goal) => {
@@ -83,26 +80,23 @@ export default function SavingsScreen() {
                     const percent = goal.target_amount > 0 ? Math.floor(goalBalance / goal.target_amount * 100) : 0;
                     const progress = Math.min(100, Math.max(0, percent));
                     return (
-                      <AppCard key={goal.id} style={styles.goalCard} onPress={() => setEditingGoalId(goal.id)} accessibilityLabel={`${goal.title}, ${formatISK(goalBalance)} af ${formatISK(goal.target_amount)}. Opna markmið.`}>
+                      <Pressable key={goal.id} accessibilityRole="button" onPress={() => setEditingGoalId(goal.id)} accessibilityLabel={`${goal.title}, ${formatISK(goalBalance)} af ${formatISK(goal.target_amount)}. Opna markmið.`} style={({ pressed }) => [styles.goal, pressed && styles.pressed]}>
                         <View style={styles.goalHeader}>
                           <Text style={[styles.goalTitle, { color: colors.text }]}>{goal.title}</Text>
-                          <IconSymbol name="chevron.right" color={colors.textSecondary} size={14} />
+                          <Text style={[styles.goalPercent, { color: colors.positive }]}>{reached ? 'Náð' : `${percent}%`}</Text>
                         </View>
-                        <View style={styles.goalAmounts}>
-                          <Text style={[styles.goalAmount, { color: colors.text }]}>{formatISK(goalBalance)}</Text>
-                          <Text style={[styles.goalMeta, { color: colors.textSecondary }]}>af {formatISK(goal.target_amount)}</Text>
+                        <View style={[styles.track, { backgroundColor: colors.positiveTrack }]}>
+                          <View style={[styles.progress, { backgroundColor: colors.positive, width: `${progress}%` }]} />
                         </View>
-                        <View style={[styles.track, { backgroundColor: colors.surfaceMuted }]}>
-                          <View style={[styles.progress, { backgroundColor: reached ? colors.positive : colors.primary, width: `${progress}%` }]} />
-                        </View>
-                        <Text style={[styles.goalMeta, { color: reached ? colors.positive : colors.textSecondary }]}>
-                          {reached ? 'Markmiði náð' : `${percent}% komið`}{goal.target_date ? ` · ${formatDate(goal.target_date)} ${goal.target_date.slice(0, 4)}` : ''}
+                        <Text style={[styles.goalMeta, { color: colors.textSecondary }]}>
+                          {formatISK(goalBalance)} af {formatISK(goal.target_amount)}{goal.target_date ? ` · ${formatDate(goal.target_date)} ${goal.target_date.slice(0, 4)}` : ''}
                         </Text>
-                      </AppCard>
+                      </Pressable>
                     );
                   })}
                 </View>
-              ) : <AppCard><EmptyState label="Veldu þitt fyrsta markmið og fylgstu með framförunum hér." /></AppCard>}
+              ) : <EmptyState label="Settu þér fyrsta markmiðið og fylgstu með stöðunni hér." />}
+              <AppButton label="Nýtt sparnaðarmarkmið" variant="secondary" onPress={() => setEditingGoalId('new')} />
             </FadeInView>
           </>
         ) : null}
@@ -115,29 +109,19 @@ export default function SavingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { gap: 5 },
-  title: { fontSize: 30, fontWeight: '900' },
-  subtitle: { fontSize: 13, lineHeight: 19 },
-  hero: { borderWidth: 0, gap: 8, minHeight: 180 },
-  heroIcon: { alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 8, height: 42, justifyContent: 'center', marginBottom: 8, width: 42 },
-  heroLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13, fontWeight: '700' },
-  heroValue: { color: '#FFFFFF', fontSize: 30, fontVariant: ['tabular-nums'], fontWeight: '900' },
-  heroHint: { color: 'rgba(255,255,255,0.85)', fontSize: 11, lineHeight: 17 },
+  pressed: { opacity: 0.7 },
   section: { gap: 12 },
-  sectionHeading: { gap: 4 },
-  sectionTitle: { fontSize: 19, fontWeight: '900' },
-  bucketGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  bucketCard: { flexBasis: '47%', flexGrow: 1, gap: 12, minWidth: 140 },
-  bucketHeading: { alignItems: 'center', flexDirection: 'row', gap: 5 },
-  bucketLabel: { flex: 1, fontSize: 12, lineHeight: 17, fontWeight: '700' },
-  bucketValue: { fontSize: 18, fontVariant: ['tabular-nums'], fontWeight: '900' },
-  goalList: { gap: 12 },
-  goalCard: { gap: 12 },
-  goalHeader: { alignItems: 'center', flexDirection: 'row', gap: 10 },
-  goalTitle: { flex: 1, fontSize: 16, fontWeight: '800' },
-  goalAmounts: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: 6 },
-  goalAmount: { fontSize: 22, fontVariant: ['tabular-nums'], fontWeight: '800' },
-  track: { borderRadius: 4, height: 7, overflow: 'hidden' },
-  progress: { borderRadius: 4, height: '100%' },
-  goalMeta: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
+  ruled: { borderTopWidth: 1, paddingTop: 28 },
+  bucketRow: { alignItems: 'center', borderTopWidth: 1, flexDirection: 'row', gap: 12, paddingVertical: 13 },
+  firstRow: { borderTopWidth: 0 },
+  bucketLabel: { flex: 1, fontSize: 13, lineHeight: 20 },
+  bucketValue: { fontSize: 13, fontVariant: ['tabular-nums'], fontWeight: '600' },
+  goalList: { gap: 24 },
+  goal: { gap: 10 },
+  goalHeader: { alignItems: 'flex-start', flexDirection: 'row', gap: 14, justifyContent: 'space-between' },
+  goalTitle: { flex: 1, fontSize: 13, fontWeight: '500', lineHeight: 20 },
+  goalPercent: { fontSize: 12, lineHeight: 20 },
+  track: { borderRadius: 3, height: 5, overflow: 'hidden' },
+  progress: { height: '100%' },
+  goalMeta: { fontSize: 12, lineHeight: 18 },
 });

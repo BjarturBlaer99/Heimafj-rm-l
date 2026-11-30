@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
+import { Radius } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
 type AppButtonProps = {
@@ -11,11 +12,14 @@ type AppButtonProps = {
   variant?: 'primary' | 'secondary' | 'danger';
 };
 
+/* Website buttonVariants: rounded-md (6px), 14px medium label, 44px touch height
+ * on phones; primary = accent, secondary = bordered surface, danger = coral. */
 export function AppButton({ disabled, label, loading, onPress, variant = 'primary' }: AppButtonProps) {
   const { colors } = useAppTheme();
   const backgroundColor =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.negativeSoft : colors.surfaceMuted;
-  const color = variant === 'primary' ? '#FFFFFF' : variant === 'danger' ? colors.negative : colors.text;
+    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.negative : colors.surface;
+  const borderColor = variant === 'primary' ? colors.primary : variant === 'danger' ? colors.negative : colors.borderStrong;
+  const color = variant === 'primary' ? colors.onPrimary : variant === 'danger' ? '#FFFFFF' : colors.text;
 
   return (
     <Pressable
@@ -29,7 +33,7 @@ export function AppButton({ disabled, label, loading, onPress, variant = 'primar
       }}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor },
+        { backgroundColor, borderColor },
         (disabled || loading) && styles.disabled,
         pressed && styles.pressed,
       ]}>
@@ -41,20 +45,22 @@ export function AppButton({ disabled, label, loading, onPress, variant = 'primar
 const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
-    borderRadius: 8,
-    height: 52,
+    borderRadius: Radius.control,
+    borderWidth: 1,
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    minHeight: 44,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
   disabled: {
-    opacity: 0.48,
+    opacity: 0.45,
   },
   pressed: {
-    opacity: 0.82,
-    transform: [{ scale: 0.985 }],
+    opacity: 0.88,
   },
   label: {
-    fontSize: 15,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '500',
+    textAlign: 'center',
   },
 });

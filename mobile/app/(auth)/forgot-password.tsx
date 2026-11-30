@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandMark } from '@/components/brand-mark';
+import { AuthAlternative, AuthHeading } from '@/components/auth-heading';
 import { AppButton } from '@/components/ui/app-button';
 import { AuthField } from '@/components/ui/auth-field';
 import { useAppTheme } from '@/hooks/use-app-theme';
@@ -45,11 +45,7 @@ export default function ForgotPasswordScreen() {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.form}>
-            <BrandMark />
-            <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Gleymt lykilorð?</Text>
-            <Text style={[styles.body, { color: colors.textSecondary }]}>
-              Sláðu inn netfangið þitt og við sendum þér hlekk til að velja nýtt lykilorð.
-            </Text>
+            <AuthHeading title="Endurstilla lykilorð" description="Við sendum þér tengil til að velja nýtt lykilorð." />
             {configurationError || errorMessage ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.negative }}>{configurationError || errorMessage}</Text> : null}
             {sent ? (
               <Text accessibilityRole="alert" style={[styles.notice, { backgroundColor: colors.positiveSoft, color: colors.text }]}>
@@ -59,8 +55,8 @@ export default function ForgotPasswordScreen() {
             <AuthField autoCapitalize="none" autoComplete="email" autoCorrect={false} editable={!loading}
               inputMode="email" label="Netfang" maxLength={120} onChangeText={(value) => { setEmail(value); setSent(false); }}
               onSubmitEditing={sendReset} placeholder="nafn@netfang.is" returnKeyType="send" value={email} />
-            <AppButton disabled={Boolean(configurationError) || !email.trim() || sent} label="Senda endurstillingarhlekk" loading={loading} onPress={sendReset} />
-            <AppButton disabled={loading} label="Til baka í innskráningu" variant="secondary" onPress={() => router.replace('/sign-in')} />
+            <AppButton disabled={Boolean(configurationError) || !email.trim() || sent} label="Senda tengil" loading={loading} onPress={sendReset} />
+            <AuthAlternative disabled={loading} prompt="Þegar með aðgang?" label="Innskráning" onPress={() => router.replace('/sign-in')} />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -71,8 +67,6 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: 24 },
-  form: { alignSelf: 'center', gap: 20, maxWidth: 440, width: '100%' },
-  title: { fontSize: 30, fontWeight: '900' },
-  body: { fontSize: 15, lineHeight: 22 },
+  form: { alignSelf: 'center', gap: 24, maxWidth: 440, width: '100%' },
   notice: { borderRadius: 8, padding: 16, fontSize: 14, lineHeight: 21 },
 });

@@ -22,7 +22,7 @@ export function DateField({ label, value, onChange, disabled = false, optional =
   return <View style={styles.field}>
     <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
     <Pressable accessibilityRole="button" accessibilityLabel={`${label}: ${value || 'Velja dagsetningu'}`} accessibilityState={{ expanded: open, disabled }} disabled={disabled}
-      onPress={() => setOpen(!open)} style={[styles.button, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+      onPress={() => setOpen(!open)} style={[styles.button, { borderColor: colors.borderStrong, backgroundColor: colors.surface }]}>
       <Text style={{ color: value ? colors.text : colors.textSecondary, fontSize: 17 }}>{value ? date.toLocaleDateString('is-IS', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Velja dagsetningu'}</Text>
     </Pressable>
     {open ? <View style={styles.picker}>
@@ -37,4 +37,4 @@ export function DateField({ label, value, onChange, disabled = false, optional =
     {optional && value ? <AppButton label="Sleppa dagsetningu" variant="secondary" disabled={disabled} onPress={() => { onChange(''); setOpen(false); }} /> : null}
   </View>;
 }
-const styles = StyleSheet.create({ field: { gap: 8 }, label: { fontSize: 14, fontWeight: '700' }, button: { minHeight: 52, borderRadius: 10, borderWidth: 1, padding: 14, alignItems: 'center', justifyContent: 'center' }, picker: { width: '100%', overflow: 'hidden', gap: 8 } });
+const styles = StyleSheet.create({ field: { gap: 8 }, label: { fontSize: 13, fontWeight: '500', opacity: 0.8 }, button: { minHeight: 44, borderRadius: 6, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' }, picker: { width: '100%', overflow: 'hidden', gap: 8 } });

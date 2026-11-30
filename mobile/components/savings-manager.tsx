@@ -98,4 +98,4 @@ export function SavingsGoalEditor({ userId, goal, currentAmount, onClose, onChan
     </>}
   </FormSheet>;
 }
-const styles = StyleSheet.create({ body: { fontSize: 14, lineHeight: 21 }, amount: { fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'] }, historyRow: { paddingVertical: 12, gap: 6, borderBottomWidth: StyleSheet.hairlineWidth } });
+const styles = StyleSheet.create({ body: { fontSize: 14, lineHeight: 21 }, amount: { fontSize: 22, fontWeight: '500', fontVariant: ['tabular-nums'], letterSpacing: -0.6 }, historyRow: { paddingVertical: 12, gap: 6, borderBottomWidth: StyleSheet.hairlineWidth } });

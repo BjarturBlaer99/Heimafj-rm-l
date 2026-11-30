@@ -38,4 +38,4 @@ export function SavingsPreferencesEditor({ userId, preferences, buckets, onClose
     <AppButton label="Vista skiptingu" loading={action.busy} onPress={async () => { if (await action.run(() => saveSavingsPreferences(userId, draft))) { onClose(); notify('Skipting sparnaðar var vistuð.'); } }} />
   </FormSheet>;
 }
-const styles = StyleSheet.create({ card: { padding: 14, gap: 14, borderWidth: 1, borderRadius: 12 }, row: { flexDirection: 'row', alignItems: 'center', gap: 8 }, title: { fontSize: 16, fontWeight: '700', flex: 1 }, label: { flex: 1, fontSize: 13, lineHeight: 19 } });
+const styles = StyleSheet.create({ card: { padding: 16, gap: 14, borderWidth: 1, borderRadius: 10 }, row: { flexDirection: 'row', alignItems: 'center', gap: 8 }, title: { fontSize: 15, fontWeight: '600', letterSpacing: -0.3, flex: 1 }, label: { flex: 1, fontSize: 13, lineHeight: 19 } });

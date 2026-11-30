@@ -35,4 +35,4 @@ export function AppErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   </SafeAreaView>;
 }
 
-const styles = StyleSheet.create({ safeArea: { flex: 1 }, content: { flexGrow: 1, justifyContent: 'center', padding: 24 }, message: { alignSelf: 'center', width: '100%', maxWidth: 440, gap: 18 }, title: { fontSize: 26, fontWeight: '800' }, body: { fontSize: 15, lineHeight: 23 }, details: { fontSize: 12, lineHeight: 18 } });
+const styles = StyleSheet.create({ safeArea: { flex: 1 }, content: { flexGrow: 1, justifyContent: 'center', padding: 24 }, message: { alignSelf: 'center', width: '100%', maxWidth: 440, gap: 18 }, title: { fontFamily: 'Georgia', fontSize: 28, fontWeight: '400', letterSpacing: -1 }, body: { fontSize: 14, lineHeight: 22 }, details: { fontSize: 12, lineHeight: 18 } });

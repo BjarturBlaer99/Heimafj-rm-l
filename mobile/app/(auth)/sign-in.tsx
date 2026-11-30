@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,7 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandMark } from '@/components/brand-mark';
+import { AuthAlternative, AuthHeading, AuthLink } from '@/components/auth-heading';
 import { FadeInView } from '@/components/fade-in-view';
 import { AppButton } from '@/components/ui/app-button';
 import { AuthField } from '@/components/ui/auth-field';
@@ -60,13 +59,7 @@ export default function SignInScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
           <FadeInView style={styles.form}>
-            <BrandMark />
-            <View style={styles.heading}>
-              <Text style={[styles.title, { color: colors.text }]}>Velkomin aftur</Text>
-              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-                Fjármálin þín, skýr og aðgengileg í símanum.
-              </Text>
-            </View>
+            <AuthHeading title="Velkomin aftur" description="Skráðu þig inn til að skoða fjármálin þín." />
 
             {configurationError || errorMessage || sessionError ? (
               <View style={[styles.notice, { backgroundColor: colors.negativeSoft }]}>
@@ -102,6 +95,9 @@ export default function SignInScreen() {
                 secureTextEntry
                 value={password}
               />
+              <View style={styles.forgot}>
+                <AuthLink align="end" disabled={loading} label="Gleymt lykilorð?" onPress={() => router.push('/forgot-password')} />
+              </View>
             </View>
 
             <AppButton
@@ -111,22 +107,7 @@ export default function SignInScreen() {
               onPress={signIn}
             />
 
-            <Pressable
-              accessibilityRole="button"
-              disabled={loading}
-              onPress={() => router.push('/forgot-password')}
-              style={styles.secondaryAction}>
-              <Text style={[styles.secondaryLink, { color: colors.primary }]}>Gleymt lykilorð?</Text>
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
-              disabled={loading}
-              onPress={() => router.push('/sign-up')}
-              style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}>
-              <Text style={[styles.secondaryText, { color: colors.textSecondary }]}>Ertu ekki með aðgang? </Text>
-              <Text style={[styles.secondaryLink, { color: colors.primary }]}>Stofna aðgang</Text>
-            </Pressable>
+            <AuthAlternative disabled={loading} prompt="Ekki með aðgang?" label="Stofna aðgang" onPress={() => router.push('/sign-up')} />
           </FadeInView>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -145,23 +126,12 @@ const styles = StyleSheet.create({
   },
   form: {
     alignSelf: 'center',
-    gap: 24,
+    gap: 28,
     maxWidth: 440,
     width: '100%',
   },
-  heading: { gap: 8 },
-  title: { fontSize: 32, fontWeight: '900', letterSpacing: 0 },
-  subtitle: { fontSize: 15, lineHeight: 22 },
   notice: { borderRadius: 8, padding: 13 },
-  noticeText: { fontSize: 13, fontWeight: '600', lineHeight: 19 },
-  fields: { gap: 16 },
-  secondaryAction: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingVertical: 8,
-  },
-  secondaryText: { fontSize: 14 },
-  secondaryLink: { fontSize: 14, fontWeight: '800' },
-  pressed: { opacity: 0.55 },
+  noticeText: { fontSize: 13, fontWeight: '500', lineHeight: 19 },
+  fields: { gap: 22 },
+  forgot: { marginTop: -14 },
 });

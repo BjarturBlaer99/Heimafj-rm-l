@@ -1,30 +1,27 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { useAppTheme } from '@/hooks/use-app-theme';
 import { formatDate, formatISK } from '@/lib/format';
 import type { Transaction } from '@/types/finance';
 
-export function TransactionRow({ transaction }: { transaction: Transaction }) {
+/* Website dashboard .transaction row (phone layout): name and category on the
+ * left, date beneath, amount on the right, hairline between rows. */
+export function TransactionRow({ transaction, last = false }: { transaction: Transaction; last?: boolean }) {
   const { colors } = useAppTheme();
   const isIncome = transaction.type === 'income';
-  const accent = isIncome ? colors.positive : colors.negative;
-  const soft = isIncome ? colors.positiveSoft : colors.negativeSoft;
+  const name = transaction.note || transaction.categories?.name || (isIncome ? 'Tekjur' : 'Útgjöld');
 
   return (
-    <View accessible accessibilityLabel={`${transaction.note ?? transaction.categories?.name ?? 'Færsla'}, ${formatISK(transaction.amount)}`} style={[styles.row, { borderBottomColor: colors.border }]}>
-      <View style={[styles.icon, { backgroundColor: soft }]}>
-        <IconSymbol name={isIncome ? 'arrow.down.right' : 'arrow.up.right'} color={accent} size={18} />
-      </View>
+    <View
+      accessible
+      accessibilityLabel={`${name}, ${isIncome ? '' : 'mínus '}${formatISK(transaction.amount)}, ${formatDate(transaction.date)}`}
+      style={[styles.row, { borderBottomColor: last ? 'transparent' : colors.hairline }]}>
       <View style={styles.copy}>
-        <Text numberOfLines={1} style={[styles.name, { color: colors.text }]}>
-          {transaction.note || transaction.categories?.name || (isIncome ? 'Tekjur' : 'Útgjöld')}
-        </Text>
-        <Text style={[styles.meta, { color: colors.textSecondary }]}>
-          {transaction.categories?.name ?? 'Óflokkað'} · {formatDate(transaction.date)}
-        </Text>
+        <Text numberOfLines={2} style={[styles.name, { color: colors.text }]}>{name}</Text>
+        <Text style={[styles.meta, { color: colors.textSecondary }]}>{transaction.categories?.name ?? 'Óflokkað'}</Text>
+        <Text style={[styles.meta, { color: colors.textSecondary }]}>{formatDate(transaction.date)}</Text>
       </View>
-      <Text style={[styles.amount, { color: accent }]}>
+      <Text style={[styles.amount, { color: isIncome ? colors.positive : colors.text }]}>
         {isIncome ? '+' : '−'}{formatISK(transaction.amount)}
       </Text>
     </View>
@@ -34,34 +31,29 @@ export function TransactionRow({ transaction }: { transaction: Transaction }) {
 const styles = StyleSheet.create({
   row: {
     alignItems: 'center',
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     flexDirection: 'row',
     gap: 12,
-    minHeight: 72,
-    paddingVertical: 10,
-  },
-  icon: {
-    alignItems: 'center',
-    borderRadius: 8,
-    height: 38,
-    justifyContent: 'center',
-    width: 38,
+    paddingVertical: 13,
   },
   copy: {
     flex: 1,
-    gap: 4,
+    gap: 2,
     minWidth: 0,
   },
   name: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 20,
   },
   meta: {
     fontSize: 12,
+    lineHeight: 17,
   },
   amount: {
-    fontSize: 14,
+    fontSize: 13,
     fontVariant: ['tabular-nums'],
-    fontWeight: '800',
+    fontWeight: '500',
+    letterSpacing: -0.1,
   },
 });

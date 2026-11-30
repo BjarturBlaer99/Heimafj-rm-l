@@ -127,9 +127,9 @@ export function BillEditor({ userId, month, bill, onClose, onSaved }: BillEditor
 }
 
 const styles = StyleSheet.create({
-  confirmTitle: { fontSize: 21, fontWeight: '800' },
+  confirmTitle: { fontSize: 16, fontWeight: '600', letterSpacing: -0.3 },
   body: { fontSize: 14, lineHeight: 21 },
-  label: { fontSize: 14, fontWeight: '700' },
+  label: { fontSize: 13, fontWeight: '500' },
   switchRow: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 4 },
   switchCopy: { flex: 1, gap: 4 },
 });

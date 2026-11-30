@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BrandMark } from '@/components/brand-mark';
+import { AuthHeading } from '@/components/auth-heading';
 import { AppButton } from '@/components/ui/app-button';
 import { AuthField } from '@/components/ui/auth-field';
 import { useAppTheme } from '@/hooks/use-app-theme';
@@ -69,12 +69,10 @@ export default function ResetPasswordScreen() {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.form}>
-            <BrandMark />
-            <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Veldu nýtt lykilorð</Text>
+            <AuthHeading title="Veldu nýtt lykilorð" description={canReset ? session?.user.email : undefined} />
             {errorMessage ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: colors.negative }}>{errorMessage}</Text> : null}
             {processing ? <ActivityIndicator accessibilityLabel="Staðfesti endurstillingarhlekk" color={colors.primary} /> : canReset ? (
               <>
-                <Text style={[styles.body, { color: colors.textSecondary }]}>{session?.user.email}</Text>
                 <AuthField autoCapitalize="none" autoComplete="new-password" autoCorrect={false} editable={!busy}
                   label="Nýtt lykilorð" maxLength={100} onChangeText={setPassword}
                   onSubmitEditing={() => confirmationRef.current?.focus()} returnKeyType="next" secureTextEntry value={password} />
@@ -104,7 +102,6 @@ export default function ResetPasswordScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: 24 },
-  form: { alignSelf: 'center', gap: 20, maxWidth: 440, width: '100%' },
-  title: { fontSize: 30, fontWeight: '900' },
-  body: { fontSize: 14, lineHeight: 21 },
+  form: { alignSelf: 'center', gap: 22, maxWidth: 440, width: '100%' },
+  body: { fontSize: 13, lineHeight: 20 },
 });

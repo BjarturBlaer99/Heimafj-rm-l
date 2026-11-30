@@ -73,7 +73,7 @@ function matches(row, params) {
  const wait=async predicate=>{for(let i=0;i<100;i++){if(predicate())return;await page.waitForTimeout(100);}throw new Error('Fixture state timeout');};
  try {
   await page.goto(process.env.APP_URL||'http://localhost:8082',{waitUntil:'domcontentloaded',timeout:120000});
-  await page.getByText('Fjármálin í dag',{exact:true}).waitFor({timeout:120000});
+  await page.getByText('Afkoma mánaðarins',{exact:true}).waitFor({timeout:120000});
   await page.getByText('10.050 kr.',{exact:true}).first().waitFor({timeout:30000});
   console.log('navigation');await page.getByRole('tab',{name:'Færslur'}).click();
   await click('Ný færsla');await field('Upphæð (kr.)','1.234,50');await field('Lýsing','QA kaffi');await click('Vista færslu');
