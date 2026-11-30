@@ -42,7 +42,7 @@ export default async function SettingsPage() {
       </nav>
 
       <section id="profile-settings" className={styles.settingsSection} aria-labelledby="profile-heading" data-scroll-reveal="">
-        <div className={styles.sectionIntro}><span className={styles.sectionNumber}>01</span><h2 id="profile-heading">Þínar upplýsingar</h2><p>Hér breytirðu nafninu sem birtist á yfirlitinu.</p></div>
+        <div className={styles.sectionIntro}><span className={styles.sectionNumber}>01</span><h2 id="profile-heading">Þínar upplýsingar</h2><p>Nafnið birtist á yfirlitinu þínu. Þú mátt líka nota gælunafn.</p></div>
         <div className={styles.panel}>
           <ActionForm action={saveProfile} className={styles.profileForm}>
             <Field label="Nafn eða gælunafn"><input className={inputClass} name="full_name" autoComplete="nickname" maxLength={80} defaultValue={profile?.full_name ?? ""} required /></Field>

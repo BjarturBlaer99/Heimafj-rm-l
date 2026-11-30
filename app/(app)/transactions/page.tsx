@@ -37,7 +37,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
         action={<div className={styles.headerActions}><a href="#import-transactions" className={buttonVariants({ variant: "secondary" })}><FileArrowUpIcon size={17} aria-hidden="true" />Flytja inn skrá</a><a href="#new-transaction" className={buttonVariants()}><Plus size={17} aria-hidden="true" />Ný færsla</a></div>} />
       <FlashMessage code={params.success} imported={params.imported} skipped={params.skipped} />
 
-      <dl className={styles.summary} aria-label="Samantekt færslna sem eru sýndar" data-scroll-reveal>
+      <dl className={styles.summary} aria-label="Samantekt fyrir valdar síur" data-scroll-reveal>
         <div><dt>Tekjur</dt><dd>{money(income, currency)}</dd><p>{period.label}</p></div>
         <div><dt>Útgjöld</dt><dd>{money(expenses, currency)}</dd><p>{period.label}</p></div>
         <div className={styles.netSummary}><dt>Mismunur</dt><dd data-negative={income - expenses < 0}>{money(income - expenses, currency)}</dd><p>Tekjur að frádregnum útgjöldum</p></div>
