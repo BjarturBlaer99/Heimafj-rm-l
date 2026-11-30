@@ -1,46 +1,30 @@
-import { StyleSheet, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { Image, StyleSheet } from 'react-native';
 
-import { Radius } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
-/* Same mark as the website's components/brand-mark.tsx: a navy rounded square
- * with a stroked white "M". */
-export function BrandMark({ compact = false, size = 32 }: { compact?: boolean; size?: number }) {
-  const { colors } = useAppTheme();
+/* Same logo assets as the website (public/brand/). The "-dark" files swap the
+ * charcoal outline, pen and wordmark for light ink on the dark theme. */
+const logo = { light: require('@/assets/images/brand-logo.png'), dark: require('@/assets/images/brand-logo-dark.png') };
+const icon = { light: require('@/assets/images/brand-icon.png'), dark: require('@/assets/images/brand-icon-dark.png') };
+const LOGO_RATIO = 666 / 202;
+
+/* compact: the notebook icon alone (top bar). Otherwise the full logo with the
+ * handwritten "Mín fjármál" wordmark. */
+export function BrandMark({ compact = false, size = 36 }: { compact?: boolean; size?: number }) {
+  const { isDark } = useAppTheme();
+  const source = (compact ? icon : logo)[isDark ? 'dark' : 'light'];
 
   return (
-    <View style={styles.row} accessibilityLabel="Mín fjármál">
-      <View style={[styles.mark, { backgroundColor: colors.brand, height: size, width: size }]}>
-        <Svg width={size * 0.625} height={size * 0.625} viewBox="0 0 24 24" fill="none">
-          <Path
-            d="M4 18V6h3l5 8 5-8h3v12M12 14v4"
-            stroke="#FFFFFF"
-            strokeWidth={1.7}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </Svg>
-      </View>
-      {!compact && <Text style={[styles.name, { color: colors.text }]}>Mín fjármál</Text>}
-    </View>
+    <Image
+      accessibilityLabel="Mín fjármál"
+      accessibilityRole="image"
+      resizeMode="contain"
+      source={source}
+      style={[styles.image, { height: size, width: compact ? size : Math.round(size * LOGO_RATIO) }]}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 10,
-  },
-  mark: {
-    alignItems: 'center',
-    borderRadius: Radius.mark,
-    justifyContent: 'center',
-  },
-  name: {
-    fontSize: 15,
-    fontWeight: '600',
-    letterSpacing: -0.2,
-  },
+  image: { flexShrink: 0 },
 });

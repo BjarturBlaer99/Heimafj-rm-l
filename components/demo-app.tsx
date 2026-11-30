@@ -24,7 +24,7 @@ import { useRouter } from "next/navigation";
 import { DashboardOverview } from "@/components/dashboard-overview";
 import { demoDashboardData, demoDisplayTransactions, demoMonth } from "@/components/demo-dashboard-data";
 import { AppFooter } from "@/components/app-footer";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLogo } from "@/components/brand-mark";
 import { CategoryBars, PieBreakdown, TrendChart } from "@/components/charts";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AnimatedNumber } from "@/components/ui/animated-number";
@@ -370,8 +370,7 @@ export function DemoApp({ marketContent, marketSummary, realEstateContent, initi
           className="focus-ring flex shrink-0 items-center gap-3 rounded-lg px-3 text-left"
           aria-label="Mín fjármál — fara á yfirlit"
         >
-          <BrandMark />
-          <span className="product-wordmark text-[21px]">Mín fjármál</span>
+          <BrandLogo height={46} />
         </button>
 
         <nav className="mt-10 shrink-0 space-y-8" aria-label="Sýningarvalmynd">
@@ -420,8 +419,7 @@ export function DemoApp({ marketContent, marketSummary, realEstateContent, initi
             className="focus-ring flex shrink-0 items-center gap-2.5 rounded-lg lg:hidden"
             aria-label="Fara á yfirlit"
           >
-            <BrandMark className="h-8 w-8" />
-            <span className="whitespace-nowrap text-sm font-bold tracking-tight">Mín fjármál</span>
+            <BrandLogo height={36} />
           </button>
 
           <div className="hidden items-center gap-3 text-sm lg:flex" aria-label="Núverandi hluti">
