@@ -10,7 +10,7 @@ This handoff combines the conversation available in this workspace, inspected so
 | --- | --- |
 | Website | Implemented with documented production releases. Last detailed production release evidence is 8–9 October; current live commit/configuration not rechecked today. |
 | Production URL | Historically verified `https://minfjarmal.vercel.app/`. |
-| Local Git / GitHub | `codex/ios-app-handoff`, based on `cca0eec`; native source commit `1963654` pushed 23 November. Documentation follows on the same branch. Not merged into `main`. |
+| Local Git / GitHub | App and documentation merged into `main` on 30 November (PR #7). Native source started as `1963654` on `codex/ios-app-handoff` (23 November). |
 | Working tree | Native source is now tracked on the handoff branch. Other web changes and local QA artifacts remain outside the native commit. Ignored credentials/generated files must be recreated or transferred securely. |
 | iPhone app | SDK 58 upgrade implemented. User confirms it no longer closes, but encountered Unmatched Route. The routing fix is now also verified in a browser run of the app (the old redirect reproduces Unmatched Route; the fix lands on sign-in). Native bill-payment undo was fixed on 23 November (Claude continuation). **No phone retest yet.** |
 | Public signup | User explicitly requested opening it despite unfinished privacy work; user confirmed signup worked on 9 October. Current live switches not checked today. |
@@ -22,7 +22,7 @@ Evidence labels used below: **source-confirmed** means present in code; **record
 
 ## 2. Start here in Claude Code
 
-1. Check out `codex/ios-app-handoff` from the existing GitHub repository. Native source is now tracked there, starting with `1963654`; the branch also contains this migration package and AGENTS.md. Keep ignored credentials private and configure the development project separately. A default `main` checkout does not yet include this native handoff.
+1. Clone `main` from the existing GitHub repository. It contains the native app in `mobile/`, this migration package and AGENTS.md. Keep ignored credentials private and configure the development project separately.
 2. Read CLAUDE.md, AGENTS.md, root README.md, and mobile/README.md. Then read section 3 below for the exact routing continuation. The older 9 November QA note predates the final routing fix; the mobile README and 23 November check now reflect it.
 3. Inspect `git status`, `git diff`, the current branch and remote. Many web files appear modified in status, but `git diff --name-only` before this handoff identified textual changes only in `docs/qa/2026-10-07-final-review.md` and generated `next-env.d.ts`. This likely includes line-ending/stat noise; inspect rather than discarding or committing blindly.
 4. Decide with the owner's current request whether to continue native acceptance or web launch work. Immediately before handoff, the active feature task was the iPhone Unmatched Route fix. The owner then requested these documents; this is not permission to deploy either product.
@@ -150,7 +150,7 @@ Older readiness/audit documents say some migrations had not yet been applied. Th
 | System | Confirmed identifier / evidence |
 | --- | --- |
 | GitHub origin | `https://github.com/BjarturBlaer99/Heimafj-rm-l.git`, read from local Git |
-| Handoff branch | `codex/ios-app-handoff`; remote tracking branch established 23 November |
+| Branch | `main` (app merged 30 November in PR #7; originally handed off on `codex/ios-app-handoff`, 23 November) |
 | Native source / web base | App commit `1963654`; based on web commit `cca0eec`. Documentation follows on the handoff branch; inspect Git for its latest tip. |
 | Vercel project | `supabase-personal-finance`; local `.vercel/project.json` project ID `prj_jEnELVbtwTa7aorc05pEwI4KHjdD`, org ID `team_modQQF1qyY38ZdQc7cBiuGY8` |
 | Production web origin | `https://minfjarmal.vercel.app` |

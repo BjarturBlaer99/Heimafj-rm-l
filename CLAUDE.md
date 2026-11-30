@@ -6,7 +6,7 @@ Read this file and [HANDOFF.md](HANDOFF.md) before changing the project. This fi
 
 Migration package expanded **23 November 2026**. Treat source-confirmed behavior, dated test results, owner reports and current live state as different evidence. The package does not contain a complete export of every original ChatGPT Project conversation, custom instruction or attachment. Retrieval limits are listed in HANDOFF.md. Do not fill those gaps with assumptions.
 
-The iPhone source is now tracked and pushed to GitHub on **`codex/ios-app-handoff`**, app commit **`1963654`** (23 November). Check out that branch for the complete app and migration documents; the app has not been merged into `main`. Credentials, dependencies, generated Expo state and local screenshots are intentionally excluded. See INFRASTRUCTURE.md for clone/setup commands.
+The iPhone source lives in `mobile/` on **`main`** (merged 30 November in PR #7; first app commit `1963654`, 23 November). A default `main` checkout contains the complete app and these migration documents. Credentials, dependencies, generated Expo state and local screenshots are intentionally excluded. See INFRASTRUCTURE.md for clone/setup commands.
 
 ## Purpose and product boundaries
 
@@ -128,7 +128,7 @@ Research references and rationale are recorded in `docs/design-research.md` and 
 
 ## Development and release rules
 
-1. Inspect current source, Git status and relevant docs before editing. Native source is tracked on `codex/ios-app-handoff`; other local web changes/artifacts remain outside that commit. Preserve unrelated changes and assets; never use a blanket reset/clean, recreate the repo, or assume ignored credentials/artifacts come with a clone.
+1. Inspect current source, Git status and relevant docs before editing. Native source is tracked on `main` in `mobile/`. Preserve unrelated changes and assets; never use a blanket reset/clean, recreate the repo, or assume ignored credentials/artifacts come with a clone.
 2. **Before writing Next.js code, read the relevant installed guide under `node_modules/next/dist/docs/`.** Follow AGENTS.md. APIs in this Next version may differ from prior knowledge. Keep its generated instruction block; Next recreates it.
 3. Match nearby code style: strict TypeScript, `@/` aliases, functional React components, server-only boundaries, shared primitives and domain helpers. The web generally uses double quotes; native generally uses single quotes. Avoid broad formatting churn. Preserve UTF-8 Icelandic text: earlier PowerShell output showed mojibake even when source bytes were correct, so verify the file/browser before attempting encoding repairs.
 4. Verify current package manifests/lockfiles before dependency changes. Use `npm ci`; keep web/native lockfiles separate. Do not use `npm audit fix --force`, bypass peer checks, or downgrade Expo just to clear an advisory. Remove an override only after establishing why it is no longer needed.

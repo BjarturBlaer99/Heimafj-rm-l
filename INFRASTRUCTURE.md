@@ -31,7 +31,7 @@ There is no current Prisma/SQLite data store, Vite web runtime, general-purpose 
 | --- | --- |
 | Working directory at handoff | `C:\Users\bjarturbg\OneDrive - Public Administration\Meetings\Desktop\Finance app` |
 | Git origin | `https://github.com/BjarturBlaer99/Heimafj-rm-l.git` |
-| Handoff branch | `codex/ios-app-handoff`, tracking `origin/codex/ios-app-handoff` |
+| Branch | `main`, tracking `origin/main` (app merged 30 November in PR #7) |
 | Native source commit | `1963654`, 23 November 2026, “Add Expo SDK 58 iPhone app and regression tests”; documentation follows on the same branch |
 | Web baseline | Branch created from `cca0eec`, 9 October, “Label the demo dashboard as sample data”; remote `codex/web-release-2026-09-18` matched that baseline on 23 November |
 | Web production origin | `https://minfjarmal.vercel.app` in source and release records; current deployment not rechecked |
@@ -46,12 +46,12 @@ There is no current Prisma/SQLite data store, Vite web runtime, general-purpose 
 
 The Vercel IDs come from local `.vercel/project.json`; they are identifiers, not credentials. GitHub permissions, repository visibility, remote tip, branch protection, CI settings and the current production branch mapping were not retrieved live. Earlier releases used `main` and/or candidate promotion; inspect current wiring before a push.
 
-**GitHub transfer completed:** before this follow-up, `mobile/` was untracked. On 23 November, 93 native files were committed as `1963654` and pushed to [codex/ios-app-handoff](https://github.com/BjarturBlaer99/Heimafj-rm-l/tree/codex/ios-app-handoff). This includes source, generated app icons, tests, native lockfile, example environment and relevant notes. It has not been merged into `main`; use the handoff branch explicitly. Other local web changes/artifacts were not bundled into the app commit.
+**GitHub transfer completed:** before this follow-up, `mobile/` was untracked. On 23 November, 93 native files were committed as `1963654` and pushed to [codex/ios-app-handoff](https://github.com/BjarturBlaer99/Heimafj-rm-l/tree/codex/ios-app-handoff). This includes source, generated app icons, tests, native lockfile, example environment and relevant notes. It was merged into `main` on 30 November (PR #7); use `main`. Other local web changes/artifacts were not bundled into the app commit.
 
 For a new directory on another machine:
 
 ```bash
-git clone --branch codex/ios-app-handoff https://github.com/BjarturBlaer99/Heimafj-rm-l.git
+git clone https://github.com/BjarturBlaer99/Heimafj-rm-l.git
 cd Heimafj-rm-l/mobile
 npm ci
 ```
