@@ -23,14 +23,6 @@ const output = join(process.env.TEMP, 'finance-mobile-panels');
     await page.locator('input[type=file]').setInputFiles({ name: 'synthetic-mobile.csv', mimeType: 'text/csv', buffer: Buffer.from(`Dagsetning;Lýsing;Upphæð\n${month}-09;Mjög löng lýsing á matarinnkaupum fyrir heimilið;-1234567\n${month}-10;Netflix áskrift;-2990`) });
     await page.getByText('Mjög löng lýsing á matarinnkaupum fyrir heimilið', { exact: true }).first().waitFor();
     await capture('import-review-320', page.locator('#import-transactions'));
-    await page.goto('http://127.0.0.1:5191/real-estate', { waitUntil: 'networkidle', timeout: 120000 });
-    for (const width of [320, 640, 768, 1280]) {
-      await page.setViewportSize({ width, height: 844 });
-      await capture('mortgage-' + width, page.locator('section[aria-labelledby="mortgage-calculator-title"]'));
-    }
-    await page.setViewportSize({ width: 320, height: 844 });
-    const housingTabs = page.getByRole('tablist', { name: 'Tegund húsnæðis' }).getByRole('tab');
-    for (let i = 0; i < await housingTabs.count(); i++) { await housingTabs.nth(i).click(); assert.equal(await housingTabs.nth(i).getAttribute('aria-selected'), 'true'); }
     await page.goto('http://127.0.0.1:5191/markets', { waitUntil: 'networkidle', timeout: 120000 });
     for (const label of ['Sjóðir', 'Gengi', 'Hagkerfið']) {
       await page.getByRole('tab', { name: label, exact: true }).click();

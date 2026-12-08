@@ -78,7 +78,7 @@ Then create `mobile/.env.local` from `mobile/.env.example` using the development
 
 Root [package.json](package.json) specifies Node **22.x**, Next **16.4.6**, React **^19.0.0**, TypeScript **^5.7.2**, Tailwind **^3.4.17**, Supabase SSR **^0.5.2**, Supabase JS **^2.48.1**, Phosphor, Recharts, Motion, Zod **^4.6.7**, Radix primitives and date-fns. Ranges are manifest requirements; use [package-lock.json](package-lock.json) for exact installed resolutions. Strict TypeScript uses root `@/` imports; native and legacy source trees are excluded from the web typecheck.
 
-Public web routes include `/`, `/demo`, `/help`, `/privacy` and the four auth pages. Private routes include `/dashboard`, `/monthly-overview`, `/income`, `/expenses`, `/budgets`, `/bills`, `/savings-goals`, `/transactions`, `/transactions/category/[id]`, `/analytics`, `/markets`, `/real-estate`, `/settings` and `/import`. Icelandic aliases temporarily redirect to their canonical English routes; see [next.config.ts](next.config.ts). Do not duplicate page implementations for aliases.
+Public web routes include `/`, `/demo`, `/help`, `/privacy` and the four auth pages. Private routes include `/dashboard`, `/monthly-overview`, `/income`, `/expenses`, `/budgets`, `/bills`, `/savings-goals`, `/transactions`, `/transactions/category/[id]`, `/analytics`, `/markets`, `/settings` and `/import`. `/real-estate` was removed on 8 December 2026 and now redirects to `/dashboard`. Icelandic aliases temporarily redirect to their canonical English routes; see [next.config.ts](next.config.ts). Do not duplicate page implementations for aliases.
 
 ### Data loading, navigation and security headers
 
@@ -187,7 +187,7 @@ Native uses PKCE helpers, crypto support, URL handling and SecureStore-backed ch
 | Vercel | Next.js web hosting/builds | Current project settings and operational retention not exported |
 | Expo | Development bundling/phone preview and tunnel | Not a production iOS distribution pipeline |
 
-Full provider URLs and parsing are in [lib/market-data.ts](lib/market-data.ts) and [lib/real-estate-data.ts](lib/real-estate-data.ts). Public caches use six hours for CPI/housing and one hour for policy/FX. Do not cache private records using these mechanisms. No production bank API, payment processor, general analytics platform or raw bank-file storage service was established by the reviewed architecture.
+Full provider URLs and parsing are in [lib/market-data.ts](lib/market-data.ts). Public caches use six hours for CPI and one hour for policy/FX. Do not cache private records using these mechanisms. No production bank API, payment processor, general analytics platform or raw bank-file storage service was established by the reviewed architecture.
 
 Account JSON export includes ten owned tables and limited account metadata; it paginates and fails closed. CSV protects spreadsheet consumers from formula execution. Native export creates a temporary file for the share sheet and cleans up. Deletion requests are manual metadata, with no established notification worker or automated fulfillment. See [docs/account-data-operations.md](docs/account-data-operations.md).
 

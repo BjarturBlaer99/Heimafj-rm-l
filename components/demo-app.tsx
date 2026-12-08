@@ -8,7 +8,6 @@ import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { ClockIcon } from "@phosphor-icons/react/dist/csr/Clock";
 import { DotsThreeCircleIcon } from "@phosphor-icons/react/dist/csr/DotsThreeCircle";
 import { HouseIcon } from "@phosphor-icons/react/dist/csr/House";
-import { HouseLineIcon } from "@phosphor-icons/react/dist/csr/HouseLine";
 import { GlobeHemisphereWestIcon } from "@phosphor-icons/react/dist/csr/GlobeHemisphereWest";
 import { InvoiceIcon } from "@phosphor-icons/react/dist/csr/Invoice";
 import { PiggyBankIcon } from "@phosphor-icons/react/dist/csr/PiggyBank";
@@ -44,7 +43,7 @@ import {
 import { money } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-type DemoView = "overview" | "transactions" | "bills" | "savings" | "realEstate" | "markets" | "analytics";
+type DemoView = "overview" | "transactions" | "bills" | "savings" | "markets" | "analytics";
 type TransactionFilter = "all" | DemoTransaction["kind"];
 
 const views = [
@@ -52,13 +51,12 @@ const views = [
   { id: "transactions" as const, label: "Færslur", icon: ReceiptIcon },
   { id: "bills" as const, label: "Reikningar", icon: InvoiceIcon },
   { id: "savings" as const, label: "Sparnaður", icon: PiggyBankIcon },
-  { id: "realEstate" as const, label: "Fasteignir", icon: HouseLineIcon },
   { id: "markets" as const, label: "Markaðir", icon: GlobeHemisphereWestIcon },
   { id: "analytics" as const, label: "Greining", icon: ChartLineUpIcon }
 ];
 
 const mobilePrimaryViews = views.filter((view) => ["overview", "transactions", "bills", "savings"].includes(view.id));
-const mobileMoreViews = views.filter((view) => ["realEstate", "markets", "analytics"].includes(view.id));
+const mobileMoreViews = views.filter((view) => ["markets", "analytics"].includes(view.id));
 
 const transactionFilters: Array<{ id: TransactionFilter; label: string }> = [
   { id: "all", label: "Allar" },
@@ -272,7 +270,6 @@ const DemoViewContent = memo(function DemoViewContent({
   onNavigate,
   marketContent,
   marketSummary,
-  realEstateContent,
   transactionHref
 }: {
   view: DemoView;
@@ -280,20 +277,18 @@ const DemoViewContent = memo(function DemoViewContent({
   marketContent: ReactNode;
   marketSummary: ReactNode;
   transactionHref?: string;
-  realEstateContent: ReactNode;
 }) {
   switch (view) {
     case "overview": return <Overview onNavigate={onNavigate} marketContent={marketSummary} />;
     case "transactions": return <Transactions initialHref={transactionHref} />;
     case "bills": return <Bills />;
     case "savings": return <Savings />;
-    case "realEstate": return <><ViewHeading title="Fasteignir" description="Íbúðaverð og áætlaðar greiðslur af húsnæðisláni." />{realEstateContent}</>;
     case "markets": return <><ViewHeading title="Markaðir" description="Hlutabréf, sjóðir, gengi og efnahagsmál." />{marketContent}</>;
     case "analytics": return <Analytics />;
   }
 });
 
-export function DemoApp({ marketContent, marketSummary, realEstateContent, initialView = "overview" }: { marketContent: ReactNode; marketSummary: ReactNode; realEstateContent: ReactNode; initialView?: DemoView }) {
+export function DemoApp({ marketContent, marketSummary, initialView = "overview" }: { marketContent: ReactNode; marketSummary: ReactNode; initialView?: DemoView }) {
   const [transactionHref, setTransactionHref] = useState<string | undefined>();
   const [view, setView] = useState<DemoView>(initialView);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -460,7 +455,7 @@ export function DemoApp({ marketContent, marketSummary, realEstateContent, initi
           <span className="text-ink/50">Sýnigögn fyrir júní 2026.</span>
         </div>
 
-        <DemoViewContent key={view + (transactionHref ?? "")} view={view} onNavigate={navigate} transactionHref={transactionHref} marketContent={marketContent} marketSummary={marketSummary} realEstateContent={realEstateContent} />
+        <DemoViewContent key={view + (transactionHref ?? "")} view={view} onNavigate={navigate} transactionHref={transactionHref} marketContent={marketContent} marketSummary={marketSummary} />
       </main>
 
       <AppFooter mode="demo" onDemoNavigate={navigate} reserveMobileNavSpace />

@@ -60,7 +60,7 @@ mobile/                      Independent Expo application
 - Mutations live in `lib/actions.ts` and the focused `*-actions.ts` modules. Preserve server-side authentication, ownership checks, validation, idempotency, and revalidation. A client validation result is not authorization.
 - `proxy.ts` calls `lib/supabase/middleware.ts`. It verifies signed claims, preserves refreshed/cleared cookies, redirects protected-page requests, and returns 401 for unauthorized APIs. Private loaders/actions also verify the current user. Do not replace verification with trust in an unverified client session.
 - `lib/supabase/server.ts` uses the async Next.js cookies API. Browser clients use publishable credentials. Auth state must not leak across requests/accounts.
-- Public loaders in `lib/market-data.ts` and `lib/real-estate-data.ts` can cache public provider results. Keep them separate from the financial overview so a slow external API does not block personal data or the demo.
+- The public loader in `lib/market-data.ts` can cache public provider results. (The Fasteignir/real-estate section and `lib/real-estate-data.ts` were removed on 8 December 2026 at the owner's request.) Keep them separate from the financial overview so a slow external API does not block personal data or the demo.
 - The app shell remains mounted during navigation. Preserve loading/error boundaries, intent-based prefetch, mutation invalidation, refresh on auth changes/return, and the currently configured 30-second router stale times unless measurements justify changing them.
 
 ### Native architecture

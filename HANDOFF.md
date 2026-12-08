@@ -22,6 +22,7 @@ All work below was merged into `main`; production deploys from `main` through Ve
 | 30 Nov | PR #8: removed the deprecated `lock: processLock` from `mobile/lib/supabase.ts`. | On the physical iPhone both Supabase lock warnings disappeared after reload. |
 | 30 Nov | PR #9: native Liquid Glass tab bar on iPhone (`app/(tabs)/_layout.ios.tsx`, NativeTabs, SF Symbols, minimises on scroll); less space below the web/Android bar. | User-confirmed on the iPhone. |
 | 30 Nov | PR #10: new logo on website and app, `-dark` variants, first website favicon and Apple touch icon. | Web and native checks; live assets served. Not yet viewed on a physical iPhone. |
+| 8 Dec | Fasteignir (real-estate) section removed from the website at the owner's request; old URLs redirect to `/dashboard`. The iPhone app had no such section. Owner also asked that every change from now on be made for both the website and the app. | Web and native checks. |
 
 Still open from this period: a real password-reset email against production; the new logo on a physical iPhone; the native home-screen icon and splash (need a square source of at least 1024×1024); the Playwright acceptance run (`mobile/npm run test:web-acceptance`, Playwright/Chromium not installed).
 
@@ -106,7 +107,7 @@ These are source-confirmed and broadly covered by historical tests; coverage lim
 | Bills | Month-specific bills, actual payment dates, existing-expense linking/new expense choice, unlink preserving expense, deliberate month copying, integrity protections. `lib/bill-*`, bill SQL migrations. |
 | Savings | Four buckets, contribution history, balance corrections, goals/monthly estimates, user-defined order/housing/goal inclusion. `lib/savings-*`, `components/savings-*`. |
 | Markets | Inflation, policy rates, FX and optional attributed TradingView stock/ETF charts. `lib/market-data.ts`, market components. |
-| Property tools | Housing index data and a calculator; sample property content is illustrative, not a live listings service. `lib/real-estate-data.ts`, `components/real-estate-overview.tsx`. |
+| Property tools | **Removed 8 December 2026** at the owner's request: page, component, Hagstofa housing-index loader, demo view, navigation/footer links and the property photo. `/real-estate` and `/fasteignir` redirect to `/dashboard`. The iPhone app never had this section. |
 | Settings | Profile, categories, appearance, password, local external-content controls, export and deletion request/cancellation. |
 | Data controls | CSV transactions; JSON all ten tables plus limited account metadata, including savings preferences. Pagination, user isolation, no partial exports, private/no-store headers and CSV formula protection. |
 | Onboarding/help/privacy | Open first-month checklist, Help and Privacy pages, real operator contact, explicit unknown privacy disclosures. |
@@ -118,7 +119,7 @@ Public source behavior: inflation and housing indexes use Hagstofa PX APIs; poli
 
 The native app has dashboard and six-month cash-flow history; monthly transaction search/filter/create/edit/delete; bills and payment undo; savings buckets, settings, contributions/history and goals; account/profile/recovery; top feedback; Icelandic amount formatting and native date pickers. JSON export reads all ten owned tables and uses the iPhone share sheet with temporary-file cleanup. SecureStore migration/chunking and native PKCE crypto are implemented.
 
-It is **not full website parity**. No native bank-file importer, complete web market/property experience, or signed distribution is established. Native bill pay/undo performs multiple requests with retry reconciliation. It needs a database transaction/RPC for full cross-device atomicity. Do not assume its undo semantics are identical to the web's preserve-expense unlink flow; inspect `mobile/lib/finance-actions.ts` before harmonizing them.
+It is **not full website parity**. No native bank-file importer, complete web market experience, or signed distribution is established. Native bill pay/undo performs multiple requests with retry reconciliation. It needs a database transaction/RPC for full cross-device atomicity. Do not assume its undo semantics are identical to the web's preserve-expense unlink flow; inspect `mobile/lib/finance-actions.ts` before harmonizing them.
 
 All ten development-table availability probes returned HTTP 200 in recorded November checks, using ID-only/zero-row reads. This does **not** establish authenticated write permissions or successful installation/execution of the contribution RPC. The user repeatedly deferred the contribution and export/share-sheet acceptance tests. Do not mark them passed.
 
