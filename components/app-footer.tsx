@@ -4,14 +4,13 @@ import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/csr/ArrowSquareOu
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import Link from "next/link";
 
-export type FooterDemoView = "overview" | "transactions" | "bills" | "savings" | "realEstate" | "markets" | "analytics";
+export type FooterDemoView = "overview" | "transactions" | "bills" | "savings" | "markets" | "analytics";
 
 const productLinks: Array<{ label: string; href: string; view: FooterDemoView }> = [
   { label: "Yfirlit", href: "/dashboard", view: "overview" },
   { label: "Færslur", href: "/transactions", view: "transactions" },
   { label: "Reikningar", href: "/bills", view: "bills" },
   { label: "Sparnaður", href: "/savings-goals", view: "savings" },
-  { label: "Fasteignir", href: "/real-estate", view: "realEstate" },
   { label: "Markaðir", href: "/markets", view: "markets" }
 ];
 
@@ -84,7 +83,7 @@ export function AppFooter({
         </div>
         <p className="mt-3 border-t border-line/10 pt-3 text-[11px] leading-[1.7] text-ink/40">
           {mode === "demo" ? "Þetta eru tilbúin sýnigögn. Breytingar vistast ekki. " : mode === "app" ? "Fjármálagögnin þín eru geymd á aðganginum þínum. " : ""}
-          Markaðs- og fasteignaupplýsingar eru til almennrar fræðslu og eru ekki fjármálaráðgjöf.
+          Markaðsupplýsingar eru til almennrar fræðslu og eru ekki fjármálaráðgjöf.
         </p>
       </div>
     </footer>

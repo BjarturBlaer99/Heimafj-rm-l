@@ -9,7 +9,7 @@ An Icelandic personal finance website built with Next.js App Router, TypeScript,
 - Manual entry and reviewed CSV/Excel **expense** imports, with optional device-local column presets and description rules.
 - Monthly bills, links to existing expense records, and deliberate copying into another month.
 - Savings buckets, contribution history and goals with monthly contribution estimates.
-- Public inflation, policy-rate, FX and property data, plus attributed TradingView embeds.
+- Public inflation, policy-rate and FX data, plus attributed TradingView embeds.
 - Light/dark appearance, visible onboarding steps, action feedback, account exports and cancellable deletion requests.
 
 Amounts are in ISK. There is no automatic bank connection or currency conversion. A deletion request records intent for an operator; it does not erase the account automatically. The current website has no paid-subscription checkout. The separate `mobile/` project is outside these web checks and this release procedure.

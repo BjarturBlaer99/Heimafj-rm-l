@@ -51,7 +51,7 @@ Specific copy decisions to retain:
 - Use **“Sýnigögn”** at the top of the demo, rather than greeting “Test.”
 - Use neutral sample identities such as **Test User**, not Alex. Never include real account data in the public demo.
 - Write concise, action-specific confirmations only after a successful operation. A failed or partial operation must not show a success message.
-- Avoid saying that a displayed cash-flow result is the user's bank balance, that sample properties are live listings, or that a calculation guarantees an investment outcome.
+- Avoid saying that a displayed cash-flow result is the user's bank balance, or that a calculation guarantees an investment outcome.
 
 ## Core financial concepts
 
@@ -104,7 +104,7 @@ Sources: [lib/savings-preferences.ts](lib/savings-preferences.ts), [lib/savings-
 
 Inflation, policy rates, FX and housing indicators are public information, separate from the user's private ledger. Missing policy-rate/inflation displays were an early recurring issue. Provider requests should time out and fail visibly without blocking the core account dashboard indefinitely.
 
-Market failures show unavailable states. The housing loader has a separately labeled sample fallback; its sample status must survive into the UI. Property examples/calculators are not a verified live property listing feed. TradingView embeds require the user's choice and provider attribution, and must not receive personal financial records. No stock API subscription or provider service-level agreement is established by these docs.
+Market failures show unavailable states. The Fasteignir/property section (housing index, sample listings, mortgage calculator) was removed on 8 December 2026 at the owner's request. TradingView embeds require the user's choice and provider attribution, and must not receive personal financial records. No stock API subscription or provider service-level agreement is established by these docs.
 
 ## Account controls, privacy and launch expectations
 
@@ -118,7 +118,7 @@ Provider agreements, actual regions, transfer safeguards, retention, backup reco
 
 ## Native companion and remaining product decisions
 
-The owner's chosen near-term native goal was **“ready to test on my iPhone”**, using Expo Go. A signed App Store release was not established. The app includes major finance/account screens, but web file import and the complete market/property experience are not established native features.
+The owner's chosen near-term native goal was **“ready to test on my iPhone”**, using Expo Go. A signed App Store release was not established. The app includes major finance/account screens, but web file import and the complete market experience are not established native features.
 
 Repeated full Expo Go exits led to SDK compatibility work. After the SDK 58 upgrade, the owner reported that the app stayed open but showed Unmatched Route. The guard/route fix has regression coverage and was confirmed on a physical iPhone on 25 November. Do not confuse that with completed native acceptance. The 1,000 kr. contribution/date/top-message and export-to-Files tests were repeatedly deferred, not passed.
 

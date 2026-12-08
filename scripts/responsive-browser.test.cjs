@@ -16,7 +16,7 @@ const interactionsOnly = process.argv.includes('--interactions');
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
     const errors = []; page.on('pageerror', (error) => errors.push(error.message));
-    const routes = interactionsOnly ? [] : baseline ? ['dashboard', 'transactions', 'real-estate'] : ['dashboard', 'monthly-overview', 'transactions', 'income', 'expenses', 'bills', 'savings-goals', 'real-estate', 'markets', 'analytics', 'settings', `transactions/category/${categoryId}`];
+    const routes = interactionsOnly ? [] : baseline ? ['dashboard', 'transactions', 'bills'] : ['dashboard', 'monthly-overview', 'transactions', 'income', 'expenses', 'bills', 'savings-goals', 'markets', 'analytics', 'settings', `transactions/category/${categoryId}`];
     const results = [];
     for (const route of routes) {
       await page.goto(`${site}/${route}`, { waitUntil: 'networkidle', timeout: 120000 });

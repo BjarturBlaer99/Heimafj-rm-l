@@ -6,7 +6,7 @@ const arg = (name, fallback) => process.argv.find(value => value.startsWith(`--$
 const origin = new URL(arg('origin', 'https://minfjarmal.vercel.app')).origin;
 const output = arg('output', 'next-qa-http-results.json');
 const publicPages = ['/', '/login', '/signup', '/forgot-password', '/help', '/privacy', '/demo'];
-const privatePages = ['/dashboard', '/monthly-overview', '/income', '/expenses', '/transactions', '/bills', '/budgets', '/savings-goals', '/real-estate', '/markets', '/analytics', '/settings'];
+const privatePages = ['/dashboard', '/monthly-overview', '/income', '/expenses', '/transactions', '/bills', '/budgets', '/savings-goals', '/markets', '/analytics', '/settings'];
 const samples = [];
 async function check(route, expectation, round) {
   const start = performance.now();
