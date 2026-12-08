@@ -39,7 +39,7 @@ Research recorded in [docs/design-research.md](docs/design-research.md) and [doc
 
 The owner later referenced Spesía. The conversation identified Feature Deck and F37 August as the reference fonts and discussed licensing. Free alternatives Fraunces/Jost were tried; the owner ultimately requested the old typography again. The restoration is recorded in [the typography review](docs/qa/2026-11-03/typography-review.md). Current web styling uses an Inter/system body stack and Georgia/serif headings. Do not reintroduce either experiment or imply that commercial font licenses were purchased. Exact font loading should be checked in the current CSS rather than inferred from a font-family name.
 
-Carbon icons were also tried and then explicitly reverted. Current web source uses Phosphor; the native app uses its own Material Icons implementation. The two products need not use identical library code.
+Carbon icons were also tried and then explicitly reverted. Current web source uses Phosphor. Since 30 November the native app uses the same Phosphor icons through `phosphor-react-native`, with SF Symbols in the iPhone's native tab bar.
 
 The current visual direction uses light paper/surface tones, dark text, blue accents, restrained borders and financial tables/charts. Dark mode is implemented. Reuse tokens and shared components from [app/globals.css](app/globals.css), [tailwind.config.ts](tailwind.config.ts) and [components/ui.tsx](components/ui.tsx), instead of introducing a competing design system.
 
@@ -120,7 +120,7 @@ Provider agreements, actual regions, transfer safeguards, retention, backup reco
 
 The owner's chosen near-term native goal was **“ready to test on my iPhone”**, using Expo Go. A signed App Store release was not established. The app includes major finance/account screens, but web file import and the complete market/property experience are not established native features.
 
-Repeated full Expo Go exits led to SDK compatibility work. After the SDK 58 upgrade, the owner reported that the app stayed open but showed Unmatched Route. A local guard/route fix has regression coverage; a phone retest is still outstanding. Do not confuse that progress with completed native acceptance. The 1,000 kr. contribution/date/top-message and export-to-Files tests were repeatedly deferred, not passed.
+Repeated full Expo Go exits led to SDK compatibility work. After the SDK 58 upgrade, the owner reported that the app stayed open but showed Unmatched Route. The guard/route fix has regression coverage and was confirmed on a physical iPhone on 25 November. Do not confuse that with completed native acceptance. The 1,000 kr. contribution/date/top-message and export-to-Files tests were repeatedly deferred, not passed.
 
 Domain purchase (`minfjarmal.is`) and signed distribution are deferred. Monetization, household sharing, bank synchronization and a full native parity roadmap have not been agreed. Persistent import history/undo and automatic recurring transactions are possible improvements mentioned in audit work, not promises or completed features.
 

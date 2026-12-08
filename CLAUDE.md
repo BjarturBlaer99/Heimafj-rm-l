@@ -23,7 +23,7 @@ The operator-confirmed public contact is **Bjartur Blær Gunnlaugsson**, **bjart
 | Area | Implementation |
 | --- | --- |
 | Web runtime | Node.js 22.x, Next.js App Router, React, strict TypeScript |
-| Web versions | Root package pins Next.js and eslint-config-next 16.3.4; resolve other exact versions from the root lockfile |
+| Web versions | Root package pins Next.js and eslint-config-next 16.4.6 (security update, 24 November) and uses Zod 4; resolve other exact versions from the root lockfile |
 | Web styling | Tailwind CSS 3, global CSS tokens, CSS Modules, shared UI primitives, Radix Slot/Tooltip, CVA/clsx/tailwind-merge |
 | Web graphics | Phosphor icons, Recharts, Motion and the existing scroll-reveal implementation |
 | Backend | Supabase Auth, Postgres/PostgREST, RLS, SQL triggers/functions; Next.js server actions and route handlers |
@@ -71,7 +71,8 @@ mobile/                      Independent Expo application
 - Native sessions use chunked SecureStore persistence with migration from old AsyncStorage, serialized writes, and logout protection. Preserve those guarantees; do not replace them with plaintext session storage.
 - The SDK supported by installed Expo Go must match the project's SDK. Verify both before investigating another launch failure. A bundle build or Expo Doctor pass does not prove that an iPhone screen works.
 - Preserve explicit protected-route redirect targets in `mobile/app/_layout.tsx`. The `(auth)` group has no index screen; redirecting to the group alone can yield Unmatched Route. Recovery sessions must go to `/reset-password`, not finance screens.
-- Native icons currently use a shared Material Icons font renderer, including iOS. Do not restore native SymbolView rendering casually; see the crash history in HANDOFF.md.
+- Native in-app icons are the website's Phosphor icons (`phosphor-react-native`, imported one by one in `components/ui/icons.tsx`) drawn through `react-native-svg`. On iOS the tab bar is the system tab bar from Expo Router `NativeTabs` (`app/(tabs)/_layout.ios.tsx`) with SF Symbols; iOS 26 draws it with Liquid Glass. Web and Android use the custom bar in `app/(tabs)/_layout.tsx`. The old Material Icons renderer (`components/ui/icon-symbol*`) is no longer used by any screen. Do not mount expo-symbols `SymbolView` components casually; see the crash history in HANDOFF.md. The redesigned app and the native tab bar ran on a physical iPhone on 30 November (user-confirmed).
+- The native look mirrors the website: `mobile/constants/theme.ts` copies the web colour tokens (light and dark), Georgia page titles and radii from `app/globals.css`. Keep them in sync when the web tokens change.
 
 ## Design, copy, and UI rules
 
@@ -84,6 +85,8 @@ mobile/                      Independent Expo application
 7. **Treat mobile as a first-class layout.** Test narrow 320/390-pixel views and actual Safari touch behavior where available. Reuse shared date/amount inputs, `min-width: 0`, wrapping and appropriate field sizing. Watch Safari native date overflow/alignment. Browser emulation is not a physical-device pass.
 8. **Format numbers consistently.** Use the existing amount-draft/format helpers: dots group thousands, Icelandic decimal input is supported, displayed ISK uses `kr.`, amounts align with tabular numerals. Preserve input editing/caret behavior and symmetric positive/negative half-króna display rounding. Formatting must not change stored values.
 9. **Be honest about data.** Show unavailable/error states when private reads fail, not zero balances. Distinguish no budget from overspending. Label demo/sample information clearly; the demo heading is “Sýnigögn,” not a greeting to Test/Alex. Preserve source/as-of information and third-party attribution.
+
+10. **Use the brand assets as they are.** The logo (sketched notebook and handwritten wordmark, 30 November) lives in `public/brand/` and `mobile/assets/images/brand-*`, each with a `-dark` version for the dark theme. Use `BrandLogo` (full logo) or `BrandMark` (notebook only) from `components/brand-mark.tsx` on the web and `components/brand-mark.tsx` in `mobile/`; do not redraw or recolour the logo. The web favicon is `app/icon.png` with `app/apple-icon.png`. The native home-screen icon and splash still use the old artwork until a square source of at least 1024×1024 exists.
 
 Research references and rationale are recorded in `docs/design-research.md` and `docs/website-audit-*.md`. Treat old audits as historical findings, not proof that their subsequently fixed bugs still exist.
 
@@ -142,4 +145,5 @@ Research references and rationale are recorded in `docs/design-research.md` and 
 12. Follow `docs/production-release-checklist.md` for a web release. Existing GitHub/Vercel wiring must be reused. A push may deploy depending on branch configuration. Historical deployment approval is not blanket permission for unrelated future releases or destructive database work; honor the current user-authorized scope.
 13. Never upload a local fixture `.next` build to production. Vercel must build with its production environment. A web rollback does not undo SQL or sent email links.
 14. On Windows, start background servers hidden, log them, and stop only the verified process for this project/port. Never kill every Node process. Validate absolute target paths before recursive removal/moves.
-15. Work proactively within the agreed scope; avoid repeatedly asking permission for already-authorized reversible work. Give brief progress updates and clearly distinguish implemented, tested, user-confirmed, deployed and still-pending results. Never claim “production ready” from a build alone.
+15. **Production deploys from `main`.** Merging to `main` deploys the website through Vercel. In October production was deployed from `codex/web-release-2026-09-18`, which never reached `main`; the 24–25 November merges to `main` silently replaced that release in production until PR #6 restored it on 30 November. Never deploy production from a branch that is not merged into `main`, and before merging to `main`, confirm that `main` already contains what production currently runs.
+16. Work proactively within the agreed scope; avoid repeatedly asking permission for already-authorized reversible work. Give brief progress updates and clearly distinguish implemented, tested, user-confirmed, deployed and still-pending results. Never claim “production ready” from a build alone.
