@@ -8,7 +8,7 @@ import { BrandLogo } from "@/components/brand-mark";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: "Mín fjármál",
+  title: { absolute: "Mín fjármál" },
   description: "Tekjur, útgjöld, reikningar og sparnaður á einum stað."
 };
 

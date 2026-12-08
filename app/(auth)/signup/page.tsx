@@ -4,6 +4,8 @@ import { getPrivacyDeployment, privacyContact } from "@/lib/privacy-config";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Stofna aðgang" };
+
 export default function SignupPage() {
   if (!getPrivacyDeployment().registrationOpen) return <div className="space-y-6">
     <h1 className="font-serif text-4xl">Nýskráning opnar síðar</h1>

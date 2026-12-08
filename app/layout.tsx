@@ -1,11 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ScrollReveals } from "@/components/scroll-reveals";
 import { ActionFeedbackProvider } from "@/components/action-feedback";
 import "./globals.css";
 
+const description = "Tekjur, útgjöld, reikningar og sparnaður á einum stað.";
+
 export const metadata: Metadata = {
-  title: "Mín fjármál",
-  description: "Tekjur, útgjöld, reikningar og sparnaður á einum stað."
+  title: { default: "Mín fjármál", template: "%s | Mín fjármál" },
+  description,
+  applicationName: "Mín fjármál",
+  openGraph: { type: "website", locale: "is_IS", siteName: "Mín fjármál", title: "Mín fjármál", description },
+  twitter: { card: "summary_large_image", title: "Mín fjármál", description }
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f9f9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1521" }
+  ]
 };
 
 const themeScript = `

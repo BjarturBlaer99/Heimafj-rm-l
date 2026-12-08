@@ -21,6 +21,8 @@ function daysInMonth(month: string) {
   return new Date(year, monthNumber, 0).getDate();
 }
 
+export const metadata = { title: "Mánuðir" };
+
 export default async function MonthlyOverviewPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const month = validMonth(params.month) ? params.month : currentMonth();

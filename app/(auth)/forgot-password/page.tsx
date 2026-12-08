@@ -1,5 +1,7 @@
 import { AuthForm } from "@/components/auth-form";
 
+export const metadata = { title: "Gleymt lykilorð" };
+
 export default async function ForgotPasswordPage({
   searchParams
 }: {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { InformationPage } from "@/components/information-page";
 import { privacyContact } from "@/lib/privacy-config";
 
-export const metadata = { title: "Leiðbeiningar og aðstoð | Mín fjármál" };
+export const metadata = { title: "Leiðbeiningar og aðstoð" };
 
 export default function HelpPage() {
   const supportEmail = process.env.SUPPORT_EMAIL || privacyContact.email;

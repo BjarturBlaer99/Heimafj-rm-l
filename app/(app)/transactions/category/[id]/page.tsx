@@ -11,6 +11,8 @@ function monthLabel(month: string) {
   return new Intl.DateTimeFormat("is-IS", { month: "long", year: "numeric" }).format(date);
 }
 
+export const metadata = { title: "Flokkur" };
+
 export default async function CategoryTransactionsPage({
   params,
   searchParams
