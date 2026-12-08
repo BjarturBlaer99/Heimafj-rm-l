@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { InvoiceIcon } from "@phosphor-icons/react/dist/ssr/Invoice";
+import { PiggyBankIcon } from "@phosphor-icons/react/dist/ssr/PiggyBank";
+import { ReceiptIcon } from "@phosphor-icons/react/dist/ssr/Receipt";
 import { BrandLogo } from "@/components/brand-mark";
 import styles from "./home.module.css";
 
@@ -10,9 +13,15 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { number: "01", title: "Sjáðu í hvað peningarnir fara.", label: "Færslur", description: "Skráðu færslur eða flyttu þær inn úr CSV- eða Excel-skrá." },
-  { number: "02", title: "Sjáðu hvað er ógreitt.", label: "Reikningar", description: "Merktu við það sem er greitt og sjáðu hvað er eftir." },
-  { number: "03", title: "Settu þér sparnaðarmarkmið.", label: "Sparnaður", description: "Sjáðu hvað vantar upp á og hvað þarf að leggja fyrir á mánuði." }
+  { number: "01", title: "Sjáðu í hvað peningarnir fara.", label: "Færslur", view: "transactions", icon: ReceiptIcon, description: "Skráðu færslur eða flyttu þær inn úr CSV- eða Excel-skrá." },
+  { number: "02", title: "Sjáðu hvað er ógreitt.", label: "Reikningar", view: "bills", icon: InvoiceIcon, description: "Merktu við það sem er greitt og sjáðu hvað er eftir." },
+  { number: "03", title: "Settu þér sparnaðarmarkmið.", label: "Sparnaður", view: "savings", icon: PiggyBankIcon, description: "Sjáðu hvað vantar upp á og hvað þarf að leggja fyrir á mánuði." }
+];
+
+const facts = [
+  { title: "Þú slærð inn færslurnar", text: "eða flytur inn útgjöld úr skrá. Tekjur skráirðu sérstaklega." },
+  { title: "Yfirlitið sýnir það sem þú skráir,", text: "ekki stöðuna í bankanum." },
+  { title: "Engar áskriftir", text: "eða greiðslur." }
 ];
 
 export default function HomePage() {
@@ -30,8 +39,7 @@ export default function HomePage() {
       <main>
         <section className={styles.hero} aria-labelledby="home-title">
           <div data-scroll-reveal="" className={styles.heroCopy}>
-            <h1 id="home-title" className="sr-only">Mín fjármál</h1>
-            <p className={styles.intro}>Skráðu tekjur og útgjöld, fylgstu með reikningum og sparnaði.</p>
+            <h1 id="home-title" className={styles.intro}>Skráðu tekjur og útgjöld, fylgstu með reikningum og sparnaði.</h1>
             <div className={styles.heroActions}>
               <Link href="/signup" className={`${styles.primary} focus-ring`}>Stofna aðgang <ArrowRightIcon size={18} aria-hidden="true" /></Link>
               <Link href="/demo" className={`${styles.textLink} focus-ring`}>Skoða sýnigögn <ArrowRightIcon size={17} aria-hidden="true" /></Link>
@@ -63,22 +71,37 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section data-scroll-reveal="" className={styles.gettingStarted} aria-labelledby="getting-started-title">
-          <div><h2 id="getting-started-title">Gott að vita</h2></div>
-          <div className={styles.practicalInfo}>
-            <p><strong>Þú slærð inn færslurnar</strong> eða flytur inn útgjöld úr skrá. Tekjur skráirðu sérstaklega.</p>
-            <p><strong>Yfirlitið sýnir það sem þú skráir,</strong> ekki stöðuna í bankanum.</p>
-            <p>Engar áskriftir eða greiðslur.</p>
-            <div><Link href="/help" className="focus-ring">Leiðbeiningar <ArrowRightIcon size={15} aria-hidden="true" /></Link><Link href="/privacy" className="focus-ring">Persónuvernd</Link></div>
+        <section className={styles.features} aria-labelledby="features-title">
+          <div data-scroll-reveal="" className={styles.sectionIntro}><h2 id="features-title">Svona virkar þetta.</h2></div>
+          <div className={styles.featureList}>
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article data-scroll-reveal="" className={styles.feature} key={feature.number}>
+                  <div className={styles.featureHead}><span className={styles.featureIcon}><Icon size={20} aria-hidden="true" /></span><span className={styles.featureNumber}>{feature.number}</span></div>
+                  <p className={styles.featureLabel}>{feature.label}</p>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                  <Link href={`/demo?view=${feature.view}`} className={`${styles.featureLink} focus-ring`} aria-label={`Skoða ${feature.label} í sýnigögnum`}>Skoða í sýnigögnum <ArrowRightIcon size={15} aria-hidden="true" /></Link>
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        <section className={styles.features} aria-labelledby="features-title">
-          <div data-scroll-reveal="" className={styles.sectionIntro}><h2 id="features-title">Svona virkar<br />þetta.</h2></div>
-          <div className={styles.featureList}>{features.map((feature) => <article data-scroll-reveal="" className={styles.feature} key={feature.number}><span className={styles.featureNumber}>{feature.number}</span><div><p className={styles.featureLabel}>{feature.label}</p><h3>{feature.title}</h3><p>{feature.description}</p></div></article>)}</div>
+        <section data-scroll-reveal="" className={styles.gettingStarted} aria-labelledby="getting-started-title">
+          <h2 id="getting-started-title">Gott að vita</h2>
+          <ul className={styles.facts}>{facts.map((fact) => <li key={fact.title}><strong>{fact.title}</strong> {fact.text}</li>)}</ul>
+          <div className={styles.factLinks}><Link href="/help" className="focus-ring">Leiðbeiningar <ArrowRightIcon size={15} aria-hidden="true" /></Link><Link href="/privacy" className="focus-ring">Persónuvernd <ArrowRightIcon size={15} aria-hidden="true" /></Link></div>
         </section>
 
-        <section data-scroll-reveal="" className={styles.closing} aria-labelledby="closing-title"><div><h2 id="closing-title">Prófaðu fyrst.</h2><p>Skoðaðu síðuna með sýnigögnum, án innskráningar.</p></div><Link href="/demo" className={`${styles.primary} focus-ring`}>Skoða sýnigögn <ArrowRightIcon size={18} aria-hidden="true" /></Link></section>
+        <section data-scroll-reveal="" className={styles.closing} aria-labelledby="closing-title">
+          <div><h2 id="closing-title">Prófaðu fyrst.</h2><p>Skoðaðu síðuna með sýnigögnum, án innskráningar.</p></div>
+          <div className={styles.closingActions}>
+            <Link href="/signup" className={`${styles.secondary} focus-ring`}>Stofna aðgang</Link>
+            <Link href="/demo" className={`${styles.primary} focus-ring`}>Skoða sýnigögn <ArrowRightIcon size={18} aria-hidden="true" /></Link>
+          </div>
+        </section>
       </main>
 
       <footer data-scroll-reveal="" className={styles.footer}><Link href="/" className={`${styles.brand} focus-ring`}><BrandLogo height={36} /></Link><span>© 2026 Bjartur Blær Gunnlaugsson</span><nav aria-label="Valmynd í síðufæti"><Link href="/demo">Sýnigögn</Link><Link href="/help">Leiðbeiningar</Link><Link href="/privacy">Persónuvernd</Link><Link href="/login">Innskráning</Link></nav></footer>

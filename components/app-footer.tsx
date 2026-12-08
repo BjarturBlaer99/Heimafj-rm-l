@@ -81,10 +81,12 @@ export function AppFooter({
             </a>
           </div>
         </div>
-        <p className="mt-3 border-t border-line/10 pt-3 text-[11px] leading-[1.7] text-ink/40">
-          {mode === "demo" ? "Þetta eru tilbúin sýnigögn. Breytingar vistast ekki. " : mode === "app" ? "Fjármálagögnin þín eru geymd á aðganginum þínum. " : ""}
-          Markaðsupplýsingar eru til almennrar fræðslu og eru ekki fjármálaráðgjöf.
-        </p>
+        {mode === "auth" ? null : (
+          <p className="mt-3 border-t border-line/10 pt-3 text-[11px] leading-[1.7] text-ink/40">
+            {mode === "demo" ? "Þetta eru tilbúin sýnigögn. Breytingar vistast ekki. " : "Fjármálagögnin þín eru geymd á aðganginum þínum. "}
+            Markaðsupplýsingar eru til almennrar fræðslu og eru ekki fjármálaráðgjöf.
+          </p>
+        )}
       </div>
     </footer>
   );
