@@ -2,7 +2,7 @@
 
 Initially prepared **19 November 2026**, expanded into the four-document migration package **23 November 2026**, Atlantic/Reykjavik. Read [CLAUDE.md](CLAUDE.md) for permanent implementation rules, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for product requirements and rationale, and [INFRASTRUCTURE.md](INFRASTRUCTURE.md) for systems, environment variables and database contracts.
 
-**Updated 8 December 2026** with the Claude Code work of 24–30 November; see section 0. Older sections keep their dated evidence and are marked where they are superseded.
+**Updated 8 December 2026** with the Claude Code work of 24 November – 8 December; see section 0. Older sections keep their dated evidence and are marked where they are superseded.
 
 This handoff combines the conversation available in this workspace, inspected source/configuration, Git history, and dated QA/release records. It is not a complete transcript of every earlier assistant action. No production dashboard, DNS configuration, inbox, or live database was re-audited for this document. No deployment or database change was made while preparing it.
 
@@ -13,7 +13,7 @@ All work below was merged into `main`; production deploys from `main` through Ve
 | Date | Change | Evidence |
 | --- | --- | --- |
 | 24 Nov | PR #3: Next.js and eslint-config-next 16.3.4 → 16.4.6 (critical Next advisories, sharp/librsvg). | Lint, 177 tests, build, typecheck; production deploy checked. |
-| 24 Nov | PR #4: shorter, less generated-sounding Icelandic copy across the website; privacy page wording tightened with every disclosure kept (`privacyNoticeVersion` unchanged). Homepage hero heading is now a screen-reader-only `h1`; the intro line is the large serif lead. | Same checks; owner approved the homepage. |
+| 24 Nov | PR #4: shorter, less generated-sounding Icelandic copy across the website; privacy page wording tightened with every disclosure kept (`privacyNoticeVersion` unchanged). Homepage hero heading is now a screen-reader-only `h1`; the intro line is the large serif lead (superseded 8 Dec: the intro line is now the visible `h1`). | Same checks; owner approved the homepage. |
 | 24 Nov | `.claude/` added to `.gitignore`; 15 fully merged remote branches deleted. | Each branch checked as an ancestor of `main` first. |
 | 25 Nov | PR #5: remaining `npm audit` advisories (ws, source-map-js, baseline-browser-mapping) and Zod 3 → 4. `npm audit` reports 0 vulnerabilities. | Schemas compared against Zod 3: only stricter RFC UUIDs and float-tolerant `multipleOf` differ, neither affects current inputs. |
 | 25 Nov | The iPhone app opened on a physical iPhone in Expo Go through the tunnel, with no Unmatched Route. | User-confirmed. |
@@ -23,6 +23,7 @@ All work below was merged into `main`; production deploys from `main` through Ve
 | 30 Nov | PR #9: native Liquid Glass tab bar on iPhone (`app/(tabs)/_layout.ios.tsx`, NativeTabs, SF Symbols, minimises on scroll); less space below the web/Android bar. | User-confirmed on the iPhone. |
 | 30 Nov | PR #10: new logo on website and app, `-dark` variants, first website favicon and Apple touch icon. | Web and native checks; live assets served. Not yet viewed on a physical iPhone. |
 | 8 Dec | Fasteignir (real-estate) section removed from the website at the owner's request; old URLs redirect to `/dashboard`. The iPhone app had no such section. Owner also asked that every change from now on be made for both the website and the app. | Web and native checks. |
+| 8 Dec | PR #14: homepage polish at the owner's request ("as professional as possible"). The intro line is the real `h1` (same look); the three features are icon cards in a row, each linking to its demo view (`/demo?view=` with `transactions`, `bills` or `savings`); "Gott að vita" moved below them as three columns with unchanged copy; the closing box has "Stofna aðgang" beside "Skoða sýnigögn"; preview micro-text is at least 10px. The footer on login/help pages (`AppFooter mode="auth"`) no longer shows the market-information disclaimer; app and demo footers keep it. iPhone app unchanged: it has no homepage and its sign-in already matches the web form. | Lint, 185 tests, build, typecheck; browser preview at 1440 and 390 px, light and dark. Live check after deploy: new `h1`, demo links, no disclaimer on `/login`. Not checked on a physical phone. |
 
 Still open from this period: a real password-reset email against production; the new logo on a physical iPhone; the native home-screen icon and splash (need a square source of at least 1024×1024); the Playwright acceptance run (`mobile/npm run test:web-acceptance`, Playwright/Chromium not installed).
 
@@ -272,7 +273,7 @@ Historical zero-vulnerability web audits and November native advisories are snap
 - Reversible import batches/full undo (not just retry-safe import).
 - Persistent reviewed/unreviewed transaction status.
 - Automatic recurring bill schedules beyond deliberate month copying.
-- Additional landing-page examples, use cases, three-step explanation and concise FAQ from the Spesía comparison.
+- Additional landing-page examples, use cases and concise FAQ from the Spesía comparison (the three-step explanation exists as feature cards since 8 December).
 - Custom domain `minfjarmal.is` after purchase/verification.
 - Broader native/web feature parity and signed native distribution.
 
