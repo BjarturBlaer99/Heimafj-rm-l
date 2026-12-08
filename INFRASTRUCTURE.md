@@ -33,7 +33,7 @@ There is no current Prisma/SQLite data store, Vite web runtime, general-purpose 
 | Git origin | `https://github.com/BjarturBlaer99/Heimafj-rm-l.git` |
 | Branch | `main`, tracking `origin/main` (app merged 30 November in PR #7) |
 | Native source commit | `1963654`, 23 November 2026, “Add Expo SDK 58 iPhone app and regression tests”; documentation follows on the same branch |
-| Web baseline | Branch created from `cca0eec`, 9 October, “Label the demo dashboard as sample data”; remote `codex/web-release-2026-09-18` matched that baseline on 23 November |
+| Web baseline | `main`. The October release (`cca0eec` and earlier `codex/web-release-2026-09-18` commits) was merged into `main` on 30 November (PR #6); that branch was then deleted |
 | Web production origin | `https://minfjarmal.vercel.app` in source and release records; current deployment not rechecked |
 | Vercel project | `supabase-personal-finance` |
 | Vercel project ID | `prj_jEnELVbtwTa7aorc05pEwI4KHjdD` |
@@ -76,7 +76,7 @@ Then create `mobile/.env.local` from `mobile/.env.example` using the development
 | `docs/` | Design, release, privacy, operations and dated QA evidence |
 | `mobile/` | Independent Expo project, app routes, providers/components, libraries, tests, assets and docs |
 
-Root [package.json](package.json) specifies Node **22.x**, Next **16.3.4**, React **^19.0.0**, TypeScript **^5.7.2**, Tailwind **^3.4.17**, Supabase SSR **^0.5.2**, Supabase JS **^2.48.1**, Phosphor, Recharts, Motion, Zod, Radix primitives and date-fns. Ranges are manifest requirements; use [package-lock.json](package-lock.json) for exact installed resolutions. Strict TypeScript uses root `@/` imports; native and legacy source trees are excluded from the web typecheck.
+Root [package.json](package.json) specifies Node **22.x**, Next **16.4.6**, React **^19.0.0**, TypeScript **^5.7.2**, Tailwind **^3.4.17**, Supabase SSR **^0.5.2**, Supabase JS **^2.48.1**, Phosphor, Recharts, Motion, Zod **^4.6.7**, Radix primitives and date-fns. Ranges are manifest requirements; use [package-lock.json](package-lock.json) for exact installed resolutions. Strict TypeScript uses root `@/` imports; native and legacy source trees are excluded from the web typecheck.
 
 Public web routes include `/`, `/demo`, `/help`, `/privacy` and the four auth pages. Private routes include `/dashboard`, `/monthly-overview`, `/income`, `/expenses`, `/budgets`, `/bills`, `/savings-goals`, `/transactions`, `/transactions/category/[id]`, `/analytics`, `/markets`, `/real-estate`, `/settings` and `/import`. Icelandic aliases temporarily redirect to their canonical English routes; see [next.config.ts](next.config.ts). Do not duplicate page implementations for aliases.
 
@@ -207,7 +207,7 @@ Rollback must consider web code, database compatibility and already-sent emails 
 
 Work inside `mobile/` with its own `npm ci`. Its current manifest targets Expo SDK 58, Router 58, React Native 0.88.1 and React 19.3.0. The recorded resolved Expo version is 58.0.25; use the native lockfile for exact resolution. Native scripts include `npm test`, `npm run typecheck`, `npm run lint`, `npm run start:tunnel` (Expo Go, port 8082), and platform starts. Run Expo Doctor after compatibility changes and verify iOS export when relevant.
 
-The owner confirmed Expo Go 58.0.5. SDK 57 is obsolete for this continuation. After upgrade the app stayed open but showed Unmatched Route. Explicit protected-route fallback and auth anchor fixes are local, with 33 recorded tests; actual iPhone retest is still pending. HANDOFF.md section 3 is the precise continuation point and supersedes older native README status text.
+The owner confirmed Expo Go 58.0.5. SDK 57 is obsolete for this continuation. After upgrade the app stayed open but showed Unmatched Route. Explicit protected-route fallback and auth anchor fixes were merged and confirmed on a physical iPhone on 25 November; the redesigned app ran there on 30 November. HANDOFF.md section 0 has the latest status.
 
 Generate a fresh tunnel/link, disable the development-only startup diagnostic for normal acceptance, and verify the served SDK. The iPhone cannot connect to the desktop's `localhost`. Old PIDs, QR codes and `on.expo.app` hosts do not prove a server is running now. Start hidden background processes on Windows and stop only the verified project process. Native app config declares portrait orientation, tablet support, typed routes and React Compiler; those settings do not prove device acceptance.
 

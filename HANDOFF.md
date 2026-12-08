@@ -2,17 +2,38 @@
 
 Initially prepared **19 November 2026**, expanded into the four-document migration package **23 November 2026**, Atlantic/Reykjavik. Read [CLAUDE.md](CLAUDE.md) for permanent implementation rules, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for product requirements and rationale, and [INFRASTRUCTURE.md](INFRASTRUCTURE.md) for systems, environment variables and database contracts.
 
+**Updated 8 December 2026** with the Claude Code work of 24–30 November; see section 0. Older sections keep their dated evidence and are marked where they are superseded.
+
 This handoff combines the conversation available in this workspace, inspected source/configuration, Git history, and dated QA/release records. It is not a complete transcript of every earlier assistant action. No production dashboard, DNS configuration, inbox, or live database was re-audited for this document. No deployment or database change was made while preparing it.
+
+## 0. Update: 24 November – 8 December 2026 (Claude Code)
+
+All work below was merged into `main`; production deploys from `main` through Vercel. Every merged branch was deleted, so `main` is the only branch on GitHub.
+
+| Date | Change | Evidence |
+| --- | --- | --- |
+| 24 Nov | PR #3: Next.js and eslint-config-next 16.3.4 → 16.4.6 (critical Next advisories, sharp/librsvg). | Lint, 177 tests, build, typecheck; production deploy checked. |
+| 24 Nov | PR #4: shorter, less generated-sounding Icelandic copy across the website; privacy page wording tightened with every disclosure kept (`privacyNoticeVersion` unchanged). Homepage hero heading is now a screen-reader-only `h1`; the intro line is the large serif lead. | Same checks; owner approved the homepage. |
+| 24 Nov | `.claude/` added to `.gitignore`; 15 fully merged remote branches deleted. | Each branch checked as an ancestor of `main` first. |
+| 25 Nov | PR #5: remaining `npm audit` advisories (ws, source-map-js, baseline-browser-mapping) and Zod 3 → 4. `npm audit` reports 0 vulnerabilities. | Schemas compared against Zod 3: only stricter RFC UUIDs and float-tolerant `multipleOf` differ, neither affects current inputs. |
+| 25 Nov | The iPhone app opened on a physical iPhone in Expo Go through the tunnel, with no Unmatched Route. | User-confirmed. |
+| 30 Nov | **Production regression found and fixed.** Production had run the October release from `codex/web-release-2026-09-18` (`f8ba601`, `ab130a9`, `cca0eec`), which never reached `main`; PRs #3–#5 replaced it. `main`'s `/auth/callback` then lacked `token_hash` support, so password-reset/confirmation links from the October templates most likely failed between 24 and 30 November. PR #6 merged that release into `main` (14 conflicts: `main`'s wording, the release's behaviour; `csv-importer.tsx` taken from the release). | 185 tests incl. 7 callback tests; live callback now returns the release's security headers. **A real reset email has not been tested since.** The production email templates were not inspected. |
+| 30 Nov | PR #7: the iPhone app (`mobile/`) and the migration documents merged into `main`; app restyled to match the website (theme tokens, Georgia titles, Phosphor icons, website-style top bar, page headers, metric rows, dashboard sections and sign-in screens). Doc references to the handoff branch updated. | Native lint, typecheck, 37 tests, iOS export; manual flows in the web build against the synthetic backend. |
+| 30 Nov | PR #8: removed the deprecated `lock: processLock` from `mobile/lib/supabase.ts`. | On the physical iPhone both Supabase lock warnings disappeared after reload. |
+| 30 Nov | PR #9: native Liquid Glass tab bar on iPhone (`app/(tabs)/_layout.ios.tsx`, NativeTabs, SF Symbols, minimises on scroll); less space below the web/Android bar. | User-confirmed on the iPhone. |
+| 30 Nov | PR #10: new logo on website and app, `-dark` variants, first website favicon and Apple touch icon. | Web and native checks; live assets served. Not yet viewed on a physical iPhone. |
+
+Still open from this period: a real password-reset email against production; the new logo on a physical iPhone; the native home-screen icon and splash (need a square source of at least 1024×1024); the Playwright acceptance run (`mobile/npm run test:web-acceptance`, Playwright/Chromium not installed).
 
 ## 1. Status at a glance
 
 | Area | Status and confidence |
 | --- | --- |
-| Website | Implemented with documented production releases. Last detailed production release evidence is 8–9 October; current live commit/configuration not rechecked today. |
+| Website | Production deploys from `main` (Vercel). Last deploy checked: `a1bd203`, 30 November, after PR #10. The October release is part of `main` again since PR #6. |
 | Production URL | Historically verified `https://minfjarmal.vercel.app/`. |
 | Local Git / GitHub | App and documentation merged into `main` on 30 November (PR #7). Native source started as `1963654` on `codex/ios-app-handoff` (23 November). |
-| Working tree | Native source is now tracked on the handoff branch. Other web changes and local QA artifacts remain outside the native commit. Ignored credentials/generated files must be recreated or transferred securely. |
-| iPhone app | SDK 58 upgrade implemented. User confirms it no longer closes, but encountered Unmatched Route. The routing fix is now also verified in a browser run of the app (the old redirect reproduces Unmatched Route; the fix lands on sign-in). Native bill-payment undo was fixed on 23 November (Claude continuation). **No phone retest yet.** |
+| Working tree | `main` holds the website and `mobile/`; it is the only branch. Ignored credentials/generated files must be recreated or transferred securely. |
+| iPhone app | On `main`. Opened on a physical iPhone in Expo Go on 25 November without Unmatched Route; the website-style redesign and Liquid Glass tab bar were confirmed on the device on 30 November (user-confirmed). Sign-in persistence after cold restart, the 1,000 kr. contribution and export to Files are still not device-confirmed. |
 | Public signup | User explicitly requested opening it despite unfinished privacy work; user confirmed signup worked on 9 October. Current live switches not checked today. |
 | Privacy/public readiness | Incomplete operational work. No compliance certification, verified comprehensive load test, or complete real-device acceptance. |
 | Domain | User wants `minfjarmal.is`; purchase/domain move was deferred. No evidence of purchase or DNS setup. |
@@ -25,10 +46,12 @@ Evidence labels used below: **source-confirmed** means present in code; **record
 1. Clone `main` from the existing GitHub repository. It contains the native app in `mobile/`, this migration package and AGENTS.md. Keep ignored credentials private and configure the development project separately.
 2. Read CLAUDE.md, AGENTS.md, root README.md, and mobile/README.md. Then read section 3 below for the exact routing continuation. The older 9 November QA note predates the final routing fix; the mobile README and 23 November check now reflect it.
 3. Inspect `git status`, `git diff`, the current branch and remote. Many web files appear modified in status, but `git diff --name-only` before this handoff identified textual changes only in `docs/qa/2026-10-07-final-review.md` and generated `next-env.d.ts`. This likely includes line-ending/stat noise; inspect rather than discarding or committing blindly.
-4. Decide with the owner's current request whether to continue native acceptance or web launch work. Immediately before handoff, the active feature task was the iPhone Unmatched Route fix. The owner then requested these documents; this is not permission to deploy either product.
+4. Read section 0 for the latest changes, then decide with the owner's current request whether to continue native acceptance or web launch work. The Unmatched Route task in section 3 is resolved. Merging to `main` deploys the website; no document here is permission to deploy either product.
 5. When restarting native testing, verify the Expo Go version and start a fresh server. The old tunnel/port/PID below is historical, not proof that a server is currently running.
 
-## 3. Exact interrupted task: iPhone launch routing
+## 3. Exact interrupted task: iPhone launch routing (resolved)
+
+**Resolved 25 November:** the app opened on a physical iPhone in Expo Go without Unmatched Route (user-confirmed), and it was used on the device again on 30 November. The history below is kept for context.
 
 ### What happened
 
@@ -58,7 +81,7 @@ Added `mobile/tests/routing.test.cjs` to the explicit native test runner. It loa
 - Updated input refs to `TextInputInstance`, a list footer to `undefined`, and Material Icons color styling for stricter native types.
 - Router 58 no longer uses `query-string`. Removed the old `decode-uri-component` dependency and override; historical source/license remain in `mobile/vendor/` but are not installed. Regression coverage now exercises Router 58's actual parser with Icelandic text and malformed escapes.
 - Before the later routing fix: 30 tests, lint, typecheck, 20/20 Expo Doctor checks and full iOS Hermes export passed. Export: 1,661 modules, about 4.6 MB, `.expo/sdk58-ios/_expo/static/js/ios/index-4b36735b4f02350d7536ad82858cb853.hbc`. This is not a signed iOS binary.
-- The current native Supabase client still supplies deprecated `lock: processLock`. A runtime deprecation warning was observed after the upgrade; it was not established as a cause of the route error. Review upstream migration guidance before changing session coordination.
+- The deprecated `lock: processLock` was removed on 30 November (PR #8) after the device logged both a deprecation warning and "lock acquisition timed out after 0ms"; supabase-js now coordinates refreshes itself. Both warnings disappeared on the iPhone.
 
 ### Resume safely
 
@@ -218,12 +241,12 @@ Historical zero-vulnerability web audits and November native advisories are snap
 
 ### Immediate native work
 
-- Confirm the explicit routing fix on the iPhone and cold-start restoration. Do not revert SDK 58 to the incompatible SDK 57 just because old QA files say 57.
+- Confirm cold-start session restoration on the iPhone (the routing fix itself is confirmed). Do not revert SDK 58 to the incompatible SDK 57 just because old QA files say 57.
 - Exercise authenticated bucket contribution RPC and idempotent retry against development Supabase, not just zero-row availability probes.
 - Test native date picker, amount caret/keyboard, modal safe areas, top success message, background/foreground refresh, transaction/bill edits and export to Files.
 - Review multi-request native bill payment/reversal for atomic cross-device behavior.
 - Update/check native callback allowlists for the new secure tunnel. Public links still target the Vercel origin.
-- Review the observed Supabase `processLock` deprecation; no change has yet been made for it.
+- Replace the native home-screen icon and splash with the new logo once a square source of at least 1024×1024 exists.
 - Decide on signed development/TestFlight/App Store delivery later; Apple Developer membership and distribution setup are not confirmed.
 
 ### Web/public launch work
@@ -262,7 +285,7 @@ For native, work from `mobile/`: matching Expo Go SDK, `npm ci`, `npm test`, `np
 
 Recommended order, subject to the owner's next request:
 
-1. Check out the GitHub handoff branch, configure the development environment and finish the pending iPhone route test.
+1. Clone `main`, configure the development environment, and send a real password-reset email against production to confirm the PR #6 fix.
 2. Complete the native financial-write/share-sheet acceptance matrix with synthetic development data.
 3. Reconfirm the web release candidate and live environment; finish phone browser and staging access checks.
 4. Resolve the documented privacy/operations gaps before calling the service fully ready for public use.
