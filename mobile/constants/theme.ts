@@ -5,55 +5,57 @@ import { Platform } from 'react-native';
  * same alpha the website applies, e.g. text-ink/65 or border-line/10. */
 export const palette = {
   light: {
-    background: '#F9F9F7', // --color-paper
+    background: '#FAF6F1', // --color-paper (warm ivory)
     surface: '#FFFFFF', // --color-surface
-    surfaceMuted: '#EFF1F2', // --color-muted
-    tint: '#F4F4EF', // --dashboard-tint
-    text: '#1C2633', // --color-ink
-    textSecondary: 'rgba(28, 38, 51, 0.68)',
-    textMuted: 'rgba(28, 38, 51, 0.5)',
-    border: 'rgba(35, 54, 78, 0.10)', // --color-line / .1
-    borderStrong: 'rgba(35, 54, 78, 0.20)',
-    hairline: 'rgba(35, 54, 78, 0.13)',
-    track: 'rgba(35, 54, 78, 0.08)',
-    primary: '#304AC0', // --color-accent
+    surfaceMuted: '#F3EDE8', // --color-muted
+    tint: '#F6F0EA', // --dashboard-tint
+    text: '#282320', // --color-ink (warm charcoal)
+    textSecondary: 'rgba(40, 35, 32, 0.68)',
+    textMuted: 'rgba(40, 35, 32, 0.5)',
+    border: 'rgba(88, 62, 50, 0.10)', // --color-line / .1
+    borderStrong: 'rgba(88, 62, 50, 0.20)',
+    hairline: 'rgba(88, 62, 50, 0.13)',
+    track: 'rgba(88, 62, 50, 0.08)',
+    primary: '#590D3D', // --color-accent (deep plum)
+    primaryStrong: '#43092E', // --color-accent-strong (pressed)
     onPrimary: '#FFFFFF',
-    primarySoft: 'rgba(48, 74, 192, 0.10)',
-    positive: '#1A7E62', // --color-moss
-    positiveSoft: '#E7F7F0', // --color-mint
-    positiveTrack: 'rgba(26, 126, 98, 0.14)',
-    negative: '#C04C59', // --color-coral
-    negativeSoft: 'rgba(192, 76, 89, 0.10)',
+    primarySoft: 'rgba(89, 13, 61, 0.10)',
+    positive: '#287451', // --color-moss
+    positiveSoft: '#E4F0E9', // --color-mint
+    positiveTrack: 'rgba(40, 116, 81, 0.14)',
+    negative: '#B33D46', // --color-coral
+    negativeSoft: 'rgba(179, 61, 70, 0.10)',
     warning: '#9B6500', // --color-gold
     lagoon: '#1E817A',
-    barExpense: 'rgba(28, 38, 51, 0.74)',
-    brand: '#25354A',
-    shadow: '#18273A',
+    barExpense: 'rgba(40, 35, 32, 0.74)',
+    brand: '#925B77', // dusty mauve logo accent
+    shadow: '#301824',
   },
   dark: {
-    background: '#0E1521',
-    surface: '#161F2F',
-    surfaceMuted: '#202B3C',
-    tint: '#121B28',
-    text: '#F4F6FA',
-    textSecondary: 'rgba(244, 246, 250, 0.68)',
-    textMuted: 'rgba(244, 246, 250, 0.5)',
-    border: 'rgba(244, 246, 250, 0.10)',
-    borderStrong: 'rgba(244, 246, 250, 0.20)',
-    hairline: 'rgba(244, 246, 250, 0.13)',
-    track: 'rgba(244, 246, 250, 0.08)',
-    primary: '#8096FF',
-    onPrimary: '#090B10',
-    primarySoft: 'rgba(128, 150, 255, 0.10)',
-    positive: '#46C995',
-    positiveSoft: '#11372C',
-    positiveTrack: 'rgba(70, 201, 149, 0.14)',
-    negative: '#FF7C88',
-    negativeSoft: 'rgba(255, 124, 136, 0.10)',
+    background: '#181115',
+    surface: '#22191F',
+    surfaceMuted: '#2F232A',
+    tint: '#1D151A',
+    text: '#F6EFF2',
+    textSecondary: 'rgba(246, 239, 242, 0.68)',
+    textMuted: 'rgba(246, 239, 242, 0.5)',
+    border: 'rgba(246, 239, 242, 0.10)',
+    borderStrong: 'rgba(246, 239, 242, 0.20)',
+    hairline: 'rgba(246, 239, 242, 0.13)',
+    track: 'rgba(246, 239, 242, 0.08)',
+    primary: '#DEA0C4',
+    primaryStrong: '#EAB8D4',
+    onPrimary: '#260A1C',
+    primarySoft: 'rgba(222, 160, 196, 0.12)',
+    positive: '#60C494',
+    positiveSoft: '#143426',
+    positiveTrack: 'rgba(96, 196, 148, 0.14)',
+    negative: '#F07A84',
+    negativeSoft: 'rgba(240, 122, 132, 0.10)',
     warning: '#F1C453',
     lagoon: '#53D2C1',
-    barExpense: 'rgba(244, 246, 250, 0.74)',
-    brand: '#25354A',
+    barExpense: 'rgba(246, 239, 242, 0.74)',
+    brand: '#C58DAA',
     shadow: '#000000',
   },
 } as const;

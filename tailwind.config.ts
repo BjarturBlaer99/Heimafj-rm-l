@@ -8,6 +8,7 @@ export default {
       colors: {
         ink: "rgb(var(--color-ink) / <alpha-value>)",
         accent: "rgb(var(--color-accent) / <alpha-value>)",
+        accentStrong: "rgb(var(--color-accent-strong) / <alpha-value>)",
         onAccent: "rgb(var(--color-on-accent) / <alpha-value>)",
         lagoon: "rgb(var(--color-lagoon) / <alpha-value>)",
         moss: "rgb(var(--color-moss) / <alpha-value>)",

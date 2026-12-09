@@ -363,9 +363,9 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
           type="button"
           onClick={() => navigate("overview")}
           className="focus-ring flex shrink-0 items-center gap-3 rounded-lg px-3 text-left"
-          aria-label="Mín fjármál — fara á yfirlit"
+          aria-label="Auravit — fara á yfirlit"
         >
-          <BrandLogo height={46} />
+          <BrandLogo height={32} />
         </button>
 
         <nav className="mt-10 shrink-0 space-y-8" aria-label="Sýningarvalmynd">
@@ -402,7 +402,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
             <UserCircleIcon size={20} />
             <span>Innskráning</span>
           </Link>
-          <p className="mt-5 px-3 text-[11px] text-ink/55">© 2026 Mín fjármál</p>
+          <p className="mt-5 px-3 text-[11px] text-ink/55">© 2026 Auravit</p>
         </div>
       </aside>
 
@@ -414,11 +414,11 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
             className="focus-ring flex shrink-0 items-center gap-2.5 rounded-lg lg:hidden"
             aria-label="Fara á yfirlit"
           >
-            <BrandLogo height={36} />
+            <BrandLogo height={26} />
           </button>
 
           <div className="hidden items-center gap-3 text-sm lg:flex" aria-label="Núverandi hluti">
-            <span className="text-ink/40">Mín fjármál</span>
+            <span className="text-ink/40">Auravit</span>
             <span className="text-ink/25" aria-hidden="true">/</span>
             <span className="font-semibold text-ink/75">{currentView.label}</span>
           </div>

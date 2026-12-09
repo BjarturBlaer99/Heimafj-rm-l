@@ -7,7 +7,7 @@ import { getMarketSnapshot } from "@/lib/market-data";
 
 export const metadata: Metadata = {
   title: "Sýningarútgáfa",
-  description: "Prófaðu Mín fjármál með sýnigögnum, án innskráningar."
+  description: "Prófaðu Auravit með sýnigögnum, án innskráningar."
 };
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

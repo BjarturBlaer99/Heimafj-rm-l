@@ -8,7 +8,7 @@ import { BrandLogo } from "@/components/brand-mark";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Mín fjármál" },
+  title: { absolute: "Auravit" },
   description: "Tekjur, útgjöld, reikningar og sparnaður á einum stað."
 };
 
@@ -28,7 +28,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <header data-scroll-reveal="" className={styles.header}>
-        <Link href="/" className={`${styles.brand} focus-ring`} aria-label="Mín fjármál – forsíða"><BrandLogo height={46} /></Link>
+        <Link href="/" className={`${styles.brand} focus-ring`} aria-label="Auravit – forsíða"><BrandLogo height={32} /></Link>
         <nav className={styles.nav} aria-label="Aðalvalmynd">
           <Link href="/demo" className={`${styles.demoNav} focus-ring`}>Sýnigögn</Link>
           <Link href="/login" className={`${styles.login} focus-ring`}>Innskráning</Link>
@@ -50,7 +50,7 @@ export default function HomePage() {
           <div data-scroll-reveal="" className={styles.productWrap}>
             <div className={styles.previewCaption}><span>Yfirlit yfir mánuðinn</span><span>Sýnigögn</span></div>
             <section className={styles.product} aria-label="Dæmi um fjármálayfirlit með tilbúnum sýnigögnum">
-              <div className={styles.productTop}><span className={styles.productBrand}><BrandLogo height={28} /></span><span>September</span></div>
+              <div className={styles.productTop}><span className={styles.productBrand}><BrandLogo height={20} /></span><span>September</span></div>
               <div className={styles.previewNav} aria-hidden="true"><span>Yfirlit</span><span>Færslur</span><span>Reikningar</span><span>Sparnaður</span></div>
               <div className={styles.previewContent}>
                 <div className={styles.previewSummary}>
@@ -104,7 +104,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer data-scroll-reveal="" className={styles.footer}><Link href="/" className={`${styles.brand} focus-ring`}><BrandLogo height={36} /></Link><span>© 2026 Bjartur Blær Gunnlaugsson</span><nav aria-label="Valmynd í síðufæti"><Link href="/demo">Sýnigögn</Link><Link href="/help">Leiðbeiningar</Link><Link href="/privacy">Persónuvernd</Link><Link href="/login">Innskráning</Link></nav></footer>
+      <footer data-scroll-reveal="" className={styles.footer}><Link href="/" className={`${styles.brand} focus-ring`}><BrandLogo height={26} /></Link><span>© 2026 Bjartur Blær Gunnlaugsson</span><nav aria-label="Valmynd í síðufæti"><Link href="/demo">Sýnigögn</Link><Link href="/help">Leiðbeiningar</Link><Link href="/privacy">Persónuvernd</Link><Link href="/login">Innskráning</Link></nav></footer>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export default function NotFoundScreen() {
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <BrandMark size={44} />
+        <BrandMark size={32} />
         <View>
           <Text style={[styles.code, { color: colors.textSecondary }]}>404</Text>
           <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Síðan fannst ekki</Text>

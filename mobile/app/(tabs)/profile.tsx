@@ -90,7 +90,7 @@ export default function ProfileScreen() {
         <AccountTools />
       </FadeInView>
 
-      <Text style={[styles.version, { color: colors.textMuted }]}>Mín fjármál · iPhone 1.0.0</Text>
+      <Text style={[styles.version, { color: colors.textMuted }]}>Auravit · iPhone 1.0.0</Text>
 
       <FormSheet visible={editing} title="Breyta nafni" subtitle="Nafnið birtist í yfirlitinu þínu." onClose={() => setEditing(false)} busy={action.busy}>
         <FormField label="Fullt nafn" value={name} onChangeText={setName} textContentType="name" autoComplete="name" maxLength={100} editable={!action.busy} />

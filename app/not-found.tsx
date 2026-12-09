@@ -14,7 +14,7 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col bg-background text-ink">
       <header className="border-b border-line/10">
         <nav className="mx-auto flex max-w-5xl items-center justify-between gap-5 px-5 py-5" aria-label="Aðalvalmynd">
-          <Link href="/" className="focus-ring flex items-center gap-3 rounded" aria-label="Mín fjármál – forsíða"><BrandLogo height={42} /></Link>
+          <Link href="/" className="focus-ring flex items-center gap-3 rounded" aria-label="Auravit – forsíða"><BrandLogo height={30} /></Link>
           <Link href="/help" className="focus-ring rounded text-sm text-ink/70 hover:text-accent">Aðstoð</Link>
         </nav>
       </header>
