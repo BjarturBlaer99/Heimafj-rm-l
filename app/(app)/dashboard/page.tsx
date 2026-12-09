@@ -7,6 +7,8 @@ import { getAuthed, getDashboardData } from "@/lib/data";
 import { currentMonth } from "@/lib/format";
 import { getMarketSnapshot } from "@/lib/market-data";
 
+export const metadata = { title: "Yfirlit" };
+
 export default async function DashboardPage() {
   const marketData = getMarketSnapshot();
   const [data, { user }] = await Promise.all([getDashboardData(), getAuthed()]);

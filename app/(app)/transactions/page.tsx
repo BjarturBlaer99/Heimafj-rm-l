@@ -18,6 +18,8 @@ import { TransactionPeriodFields } from "@/components/transaction-period-fields"
 import { TransactionLedger } from "@/components/transaction-ledger";
 import styles from "./transactions.module.css";
 
+export const metadata = { title: "Færslur" };
+
 export default async function TransactionsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const period = resolveTransactionPeriod(params, currentMonth());

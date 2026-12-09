@@ -15,6 +15,8 @@ function monthLabel(monthStart: string) {
   return new Intl.DateTimeFormat("is-IS", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${monthStart.slice(0, 10)}T12:00:00Z`));
 }
 
+export const metadata = { title: "Tekjur" };
+
 export default async function IncomePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const month = validMonth(params.month) ? params.month : undefined;

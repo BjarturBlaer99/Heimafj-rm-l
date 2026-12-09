@@ -6,7 +6,7 @@ import { MarketDataSection } from "@/components/market-data-section";
 import { getMarketSnapshot } from "@/lib/market-data";
 
 export const metadata: Metadata = {
-  title: "Sýningarútgáfa | Mín fjármál",
+  title: "Sýningarútgáfa",
   description: "Prófaðu Mín fjármál með sýnigögnum, án innskráningar."
 };
 

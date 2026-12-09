@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui";
 import { getMarketSnapshot } from "@/lib/market-data";
 
 export const metadata: Metadata = {
-  title: "Markaðir | Mín fjármál",
+  title: "Markaðir",
   description: "Hlutabréf, sjóðir, gengi og efnahagsmál."
 };
 

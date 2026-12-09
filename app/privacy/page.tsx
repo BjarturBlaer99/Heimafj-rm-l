@@ -3,7 +3,7 @@ import { InformationPage } from "@/components/information-page";
 import { ExternalContentControls } from "@/components/external-content-controls";
 import { getPrivacyDeployment, privacyContact } from "@/lib/privacy-config";
 
-export const metadata = { title: "Persónuvernd | Mín fjármál" };
+export const metadata = { title: "Persónuvernd" };
 export const dynamic = "force-dynamic";
 
 export default function PrivacyPage() {

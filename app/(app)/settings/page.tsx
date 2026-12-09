@@ -19,6 +19,8 @@ function CategoryTypes() {
   return <><option value="expense">Útgjöld</option><option value="income">Tekjur</option><option value="both">Tekjur og útgjöld</option></>;
 }
 
+export const metadata = { title: "Stillingar" };
+
 export default async function SettingsPage() {
   const [profile, categories, { user }] = await Promise.all([getProfile(), getCategories(), getAuthed()]);
   const customCategories = categories.filter((category) => !category.is_default);

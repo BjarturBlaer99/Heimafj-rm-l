@@ -19,6 +19,8 @@ function monthLabel(month: string) {
   return new Intl.DateTimeFormat("is-IS", { month: "long", year: "numeric" }).format(date);
 }
 
+export const metadata = { title: "Reikningar" };
+
 export default async function BillsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const month = params.month && isBillMonth(params.month) ? params.month : currentMonth();

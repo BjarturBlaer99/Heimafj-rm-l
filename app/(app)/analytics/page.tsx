@@ -2,6 +2,8 @@ import { CategoryBars, PieBreakdown, TrendChart } from "@/components/charts";
 import { Card, EmptyState, PageHeader, SectionHeader } from "@/components/ui";
 import { buildMonthlyTrend, categoryTotals, getSavingsActivity, getTransactions } from "@/lib/data";
 
+export const metadata = { title: "Greining" };
+
 export default async function AnalyticsPage() {
   const [transactions, contributions] = await Promise.all([getTransactions(), getSavingsActivity()]);
   const trend = buildMonthlyTrend(transactions, 8);

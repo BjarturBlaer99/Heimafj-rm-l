@@ -20,6 +20,8 @@ function dateLabel(date: string) {
   return new Intl.DateTimeFormat("is-IS", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${date.slice(0, 10)}T12:00:00Z`));
 }
 
+export const metadata = { title: "Sparnaður" };
+
 export default async function SavingsGoalsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const requestedHistoryPage = Number(params.history_page ?? 1);
