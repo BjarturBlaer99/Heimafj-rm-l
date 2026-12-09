@@ -1,4 +1,4 @@
-# Mín fjármál — infrastructure and data reference
+# Auravit (formerly Mín fjármál) — infrastructure and data reference
 
 Prepared **23 November 2026**, Atlantic/Reykjavik. This is a source-backed inventory, not a fresh audit of live services. Local Git identifiers and key configuration files were reread on that date. Release outcomes below are dated historical records. No credentials, session tokens, private recovery links or financial datasets are included.
 

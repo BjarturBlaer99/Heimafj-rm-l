@@ -50,7 +50,7 @@ Record command dates and results with this candidate. A prior commit's passing c
 Use the approved computer-use browser workflow with synthetic development accounts and files. Do not run the legacy standalone browser scripts as part of this checklist.
 
 - [ ] Homepage clearly describes manual entry, expense import and ISK; signup/login/demo/help/privacy links work. Demo financial totals agree with inspectable sample records.
-- [ ] Browser tabs show the page name ("Færslur | Mín fjármál" etc.); a signed-in unknown URL shows the Icelandic 404; the homepage `og:image` points at the deployed host and loads.
+- [ ] Browser tabs show the page name ("Færslur | Auravit" etc.); a signed-in unknown URL shows the Icelandic 404; the homepage `og:image` points at the deployed host and loads.
 - [ ] Login/logout, invalid credentials, signup, password recovery and a revoked/expired session behave correctly. Returning after another tab changes accounts does not show the previous account's data.
 - [ ] Dashboard prioritizes financial totals, then visible onboarding steps. Existing history completes record-based steps; category review requires explicit acknowledgement.
 - [ ] Create/update/delete a synthetic transaction, filter by month/custom/all dates, follow a direct record anchor, and bulk-categorize selected records. Check success/error feedback and saved totals.

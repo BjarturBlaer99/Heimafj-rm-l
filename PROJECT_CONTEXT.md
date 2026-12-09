@@ -1,4 +1,4 @@
-# Mín fjármál — product context and decision record
+# Auravit — product context and decision record
 
 Prepared **23 November 2026**, Atlantic/Reykjavik. This document explains the product and the reasons behind its current behavior. Read [CLAUDE.md](CLAUDE.md) for implementation rules, [HANDOFF.md](HANDOFF.md) for dated status and pending work, and [INFRASTRUCTURE.md](INFRASTRUCTURE.md) for systems and data contracts.
 
@@ -10,7 +10,7 @@ The available conversation describes many iterations but does not contain every 
 
 ## Purpose, audience and scope
 
-Mín fjármál is an Icelandic personal-finance website and a developing iPhone companion. It helps people record and understand income, spending, monthly plans, bills and savings in one place. The owner wants a professional financial product that reads as if a real person with financial knowledge wrote it, works smoothly on phones, and can eventually be offered publicly.
+Auravit (called Mín fjármál until 9 December 2026, when the owner chose the new name, logo and plum palette) is an Icelandic personal-finance website and a developing iPhone companion. It helps people record and understand income, spending, monthly plans, bills and savings in one place. The owner wants a professional financial product that reads as if a real person with financial knowledge wrote it, works smoothly on phones, and can eventually be offered publicly.
 
 The original build request described a single-user React/TypeScript/Tailwind app with Prisma and SQLite. That is historical intent, **not the current architecture**: the inspected product uses Next.js and Supabase with separate user accounts and ownership protections. No documented multi-person household sharing, delegated adviser access, business accounting or organization administration is established.
 
