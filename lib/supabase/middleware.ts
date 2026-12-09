@@ -44,7 +44,10 @@ export async function updateSession(request: NextRequest) {
   // SDK refreshes expired sessions and falls back to Auth for legacy HS256 JWTs.
   // Server data loaders still fetch the current user before reading private data.
   let authenticated = false;
-  const isAuthEntry = path === "/login" || path === "/signup";
+  // Only the login page sends signed-in visitors on to their overview. /signup
+  // stays reachable so a "Stofna aðgang" click never silently opens an existing
+  // account; the page itself says who is signed in and offers to sign out.
+  const isAuthEntry = path === "/login";
   try {
     const { data, error } = await supabase.auth.getClaims();
     authenticated = !error && Boolean(data?.claims.sub);
