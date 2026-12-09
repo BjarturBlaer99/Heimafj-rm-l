@@ -2,11 +2,11 @@
 
 Initially prepared **19 November 2026**, expanded into the four-document migration package **23 November 2026**, Atlantic/Reykjavik. Read [CLAUDE.md](CLAUDE.md) for permanent implementation rules, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for product requirements and rationale, and [INFRASTRUCTURE.md](INFRASTRUCTURE.md) for systems, environment variables and database contracts.
 
-**Updated 8 December 2026** with the Claude Code work of 24 November – 8 December; see section 0. Older sections keep their dated evidence and are marked where they are superseded.
+**Updated 9 December 2026** with the Claude Code work of 24 November – 9 December; see section 0. Older sections keep their dated evidence and are marked where they are superseded.
 
 This handoff combines the conversation available in this workspace, inspected source/configuration, Git history, and dated QA/release records. It is not a complete transcript of every earlier assistant action. No production dashboard, DNS configuration, inbox, or live database was re-audited for this document. No deployment or database change was made while preparing it.
 
-## 0. Update: 24 November – 8 December 2026 (Claude Code)
+## 0. Update: 24 November – 9 December 2026 (Claude Code)
 
 All work below was merged into `main`; production deploys from `main` through Vercel. Every merged branch was deleted, so `main` is the only branch on GitHub.
 
@@ -24,8 +24,9 @@ All work below was merged into `main`; production deploys from `main` through Ve
 | 30 Nov | PR #10: new logo on website and app, `-dark` variants, first website favicon and Apple touch icon. | Web and native checks; live assets served. Not yet viewed on a physical iPhone. |
 | 8 Dec | Fasteignir (real-estate) section removed from the website at the owner's request; old URLs redirect to `/dashboard`. The iPhone app had no such section. Owner also asked that every change from now on be made for both the website and the app. | Web and native checks. |
 | 8 Dec | PR #14: homepage polish at the owner's request ("as professional as possible"). The intro line is the real `h1` (same look); the three features are icon cards in a row, each linking to its demo view (`/demo?view=` with `transactions`, `bills` or `savings`); "Gott að vita" moved below them as three columns with unchanged copy; the closing box has "Stofna aðgang" beside "Skoða sýnigögn"; preview micro-text is at least 10px. The footer on login/help pages (`AppFooter mode="auth"`) no longer shows the market-information disclaimer; app and demo footers keep it. iPhone app unchanged: it has no homepage and its sign-in already matches the web form. | Lint, 185 tests, build, typecheck; browser preview at 1440 and 390 px, light and dark. Live check after deploy: new `h1`, demo links, no disclaimer on `/login`. Not checked on a physical phone. |
+| 9 Dec | PR #16: no English framework screens, page titles and link previews. Website: `app/not-found.tsx` is a branded Icelandic 404 ("Síðan fannst ekki", links to `/` and `/dashboard`). Signed-out visitors on unknown paths are still redirected to `/login` by the proxy, so it mainly shows to signed-in users. The root layout has a title template (page name, then "Mín fjármál"), and every page sets its own `metadata.title` (homepage: `title.absolute`). Open Graph/Twitter metadata with `app/opengraph-image.png` (1200×630, logo and tagline) and alt text; no hard-coded `metadataBase`, since Vercel supplies the production/preview URL. `theme-color` matches `--color-paper` in light and dark. iPhone app: `mobile/app/+not-found.tsx` replaces Expo's "Unmatched Route" screen with the same message; its button goes to the overview when signed in, otherwise `/sign-in`. | Web and native checks (185 and 37 tests); dev-server 404 status/title and tags; native screen and button in the web preview with the synthetic backend. Live: titles, the og:image URL on minfjarmal.vercel.app returning a PNG, and the 404 page. Not checked: the preview card in a real messaging app; the native screen on a physical iPhone (needs the next app build). |
 
-Still open from this period: a real password-reset email against production; the new logo on a physical iPhone; the native home-screen icon and splash (need a square source of at least 1024×1024); the Playwright acceptance run (`mobile/npm run test:web-acceptance`, Playwright/Chromium not installed).
+Still open from this period: a real password-reset email against production; the new logo on a physical iPhone; the native home-screen icon and splash (need a square source of at least 1024×1024); the Playwright acceptance run (`mobile/npm run test:web-acceptance`, Playwright/Chromium not installed); the shared-link preview card in a real messaging app; the native 404 screen on a physical iPhone.
 
 ## 1. Status at a glance
 
