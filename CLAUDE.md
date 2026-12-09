@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Mín fjármál — permanent project instructions
+# Auravit — permanent project instructions
 
 Read this file and [HANDOFF.md](HANDOFF.md) before changing the project. This file defines lasting engineering and product rules; HANDOFF.md records dated status, evidence, unfinished work, and deployment history. [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) explains requirements and decision rationale; [INFRASTRUCTURE.md](INFRASTRUCTURE.md) maps hosting, environments, authentication, database relationships and operations. Preserve the `@AGENTS.md` import above. Explicit current instructions from the owner take precedence over historical preferences.
 
@@ -10,11 +10,13 @@ The iPhone source lives in `mobile/` on **`main`** (merged 30 November in PR #7;
 
 ## Purpose and product boundaries
 
-Mín fjármál is an Icelandic personal-finance product for understanding income, expenses, monthly plans, bills, and savings. The aim is a credible, approachable financial workspace, with natural Icelandic copy, accurate totals, quick navigation, and a polished mobile experience.
+Auravit (called Mín fjármál until 9 December 2026) is an Icelandic personal-finance product for understanding income, expenses, monthly plans, bills, and savings. The aim is a credible, approachable financial workspace, with natural Icelandic copy, accurate totals, quick navigation, and a polished mobile experience.
 
 The primary product is the Next.js website. A separate Expo/React Native project in `mobile/` implements an iPhone companion. They use the same financial concepts and Supabase schema, but have separate application code, dependencies, builds, environment files, and release processes. A web deployment does not deploy the phone app.
 
 Current supported behavior is manual entry and reviewed **expense** file import, in **ISK**. Do not imply automatic bank connections, account-balance synchronization, currency conversion, live property listings, investment advice, paid subscriptions, or certifications that are not implemented and verified. Public market indicators are separate from personal financial records. Monthly income minus expenses is cash flow/afkoma, not a verified bank balance or net worth.
+
+The product name shown to users is Auravit. The old name remains in places the 9 December rebrand did not change: the domain `minfjarmal.vercel.app`, the GitHub repository, the Expo slug and bundle identifier, the Supabase email templates and the privacy drafts in `docs/`. Change those only on the owner's request; a bundle identifier or domain change has release consequences.
 
 The operator-confirmed public contact is **Bjartur Blær Gunnlaugsson**, **bjarturbbg@gmail.com**. The source of truth for displayed contact details is `lib/privacy-config.ts`; `SUPPORT_EMAIL` can override support separately. Do not change the responsible operator or invent business registration details.
 
@@ -87,7 +89,7 @@ mobile/                      Independent Expo application
 9. **Be honest about data.** Show unavailable/error states when private reads fail, not zero balances. Distinguish no budget from overspending. Label demo/sample information clearly; the demo heading is “Sýnigögn,” not a greeting to Test/Alex. Preserve source/as-of information and third-party attribution.
 
 10. **Use the brand assets as they are.** The Auravit logo (plum mark and serif wordmark, 9 December; it replaced the 30 November notebook logo) lives in `public/brand/` and `mobile/assets/images/brand-*`, each with a `-dark` version (pale blush and light mauve) for the dark theme. Use `BrandLogo` (full logo) or `BrandMark` (the mark only) from `components/brand-mark.tsx` on the web and `components/brand-mark.tsx` in `mobile/`; do not redraw or recolour the logo. The web favicon is `app/icon.png` with `app/apple-icon.png`. The native home-screen icon and splash still use the old artwork until a square source of at least 1024×1024 exists.
-11. **Name every page and keep the framework screens hidden.** The root layout's title template adds " | Mín fjármál", so a new page sets only `export const metadata = { title: "…" }`. Unknown routes use the branded `app/not-found.tsx` (web) and `mobile/app/+not-found.tsx` (native); keep their wording in sync. The link-preview image `app/opengraph-image.png` is generated from `public/brand/logo.png`, so regenerate it if the logo changes.
+11. **Name every page and keep the framework screens hidden.** The root layout's title template adds " | Auravit", so a new page sets only `export const metadata = { title: "…" }`. Unknown routes use the branded `app/not-found.tsx` (web) and `mobile/app/+not-found.tsx` (native); keep their wording in sync. The link-preview image `app/opengraph-image.png` is generated from `public/brand/logo.png`, so regenerate it if the logo changes.
 
 Research references and rationale are recorded in `docs/design-research.md` and `docs/website-audit-*.md`. Treat old audits as historical findings, not proof that their subsequently fixed bugs still exist.
 

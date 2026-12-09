@@ -1,4 +1,4 @@
-# Mín fjármál — mobile
+# Auravit — mobile
 
 Native finance app built with Expo SDK 58, React Native, Expo Router, TypeScript and Supabase. This is an Expo Go testing milestone. After the SDK 58 upgrade the user reported that the app stayed open but showed Unmatched Route. Explicit protected-route destinations and the auth anchor have since been fixed and confirmed on a physical iPhone (25 November). On 23 November (Claude continuation) 37 unit tests, typecheck, lint, Expo Doctor (19/20; the remaining check needs a blocked network host) and an iOS Hermes export passed, and a 10-step browser acceptance run of the app's web build passed against a synthetic backend. That run reproduces the old Unmatched Route with the previous redirect and passes with the fix. Native undo of a bill payment was fixed (see [the continuation note](docs/qa/2026-11-23-claude-continuation.md)). **Device status:** on 25 November the app opened on a physical iPhone in Expo Go without the Unmatched Route error. The website-matching redesign and the Liquid Glass tab bar ran on the iPhone on 30 November. Cold restart, the 1,000 kr. contribution and export to Files still need a device check.
 

@@ -10,9 +10,9 @@ Reviewed 16 September 2026. These are useful product references, not an objectiv
 - [Wise list items](https://wise.design/components/list-item): consistent row anatomy, meaningful short text, readable values, and status conveyed through more than color. Applied: aligned financial amounts, explicit payment status, quieter dividers, readable labels, and mobile stacking.
 - [Copilot product presentation](https://www.copilot.money/): presents recognizable product UI and specific workflows. Applied: a separate public introduction with clearly labeled sample figures and a working link to the complete demo, alongside sign-up and login.
 
-## Mín fjármál design direction
+## Auravit design direction
 
-An Icelandic financial workspace with warm neutral backgrounds, white working surfaces, ink-colored type, and a restrained blue action color. Serif page headings distinguish the identity; financial rows and forms retain readable sans-serif text and tabular numbers. Navigation, fields, button sizes, section spacing, and feedback share the same rules across screens.
+An Icelandic financial workspace with warm ivory backgrounds, white working surfaces, warm charcoal type, and a deep plum action color (since the 9 December 2026 Auravit rebrand; previously a restrained blue). Serif page headings distinguish the identity; financial rows and forms retain readable sans-serif text and tabular numbers. Navigation, fields, button sizes, section spacing, and feedback share the same rules across screens.
 
 The design avoids invented testimonials, usage statistics, bank connections, security certifications, and decorative status scores. Existing finance actions, date-control fixes, success feedback, and reduced-motion behavior remain part of the product.
 
