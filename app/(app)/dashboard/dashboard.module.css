@@ -1,4 +1,4 @@
-.dashboard { --dashboard-tint: #f4f4ef; --dashboard-hairline: rgb(var(--color-line) / .13); padding-bottom: 12px; }
+.dashboard { --dashboard-tint: #f6f0ea; --dashboard-hairline: rgb(var(--color-line) / .13); padding-bottom: 12px; }
 :global(.dark) .dashboard { --dashboard-tint: rgb(var(--color-muted) / .38); }
 .dashboard :is(a, button) { outline-offset: 5px; }
 .dashboard :is(a, button):focus-visible { outline: 2px solid rgb(var(--color-accent)); border-radius: 5px; }

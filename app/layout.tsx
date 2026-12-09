@@ -6,17 +6,17 @@ import "./globals.css";
 const description = "Tekjur, útgjöld, reikningar og sparnaður á einum stað.";
 
 export const metadata: Metadata = {
-  title: { default: "Mín fjármál", template: "%s | Mín fjármál" },
+  title: { default: "Auravit", template: "%s | Auravit" },
   description,
-  applicationName: "Mín fjármál",
-  openGraph: { type: "website", locale: "is_IS", siteName: "Mín fjármál", title: "Mín fjármál", description },
-  twitter: { card: "summary_large_image", title: "Mín fjármál", description }
+  applicationName: "Auravit",
+  openGraph: { type: "website", locale: "is_IS", siteName: "Auravit", title: "Auravit", description },
+  twitter: { card: "summary_large_image", title: "Auravit", description }
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9f9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1521" }
+    { media: "(prefers-color-scheme: light)", color: "#faf6f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#181115" }
   ]
 };
 

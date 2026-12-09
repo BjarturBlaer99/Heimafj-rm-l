@@ -59,7 +59,7 @@ export function AuthForm({
 
   return (
     <div className={styles.form}>
-        <p className={styles.eyebrow}>Mín fjármál</p>
+        <p className={styles.eyebrow}>Auravit</p>
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.description}>{description}</p>
 

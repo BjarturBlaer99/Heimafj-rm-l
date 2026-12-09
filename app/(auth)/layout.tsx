@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <div className={styles.page}>
       <div className={styles.layout}>
         <aside className={styles.aside}>
-          <Link data-scroll-reveal="" href="/" className={`${styles.brand} focus-ring`}><BrandLogo height={44} /></Link>
+          <Link data-scroll-reveal="" href="/" className={`${styles.brand} focus-ring`}><BrandLogo height={32} /></Link>
           <div data-scroll-reveal="" className={styles.asideContent}>
             <p className={styles.description}>Tekjur, útgjöld, reikningar og sparnaður á einum stað.</p>
             <div className={styles.sample} aria-label="Dæmi um yfirlit með tilbúnum sýnigögnum">
@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </aside>
         <main className={styles.main}>
           <div data-scroll-reveal="" className={styles.mainHeader}>
-            <Link href="/" className={`${styles.mobileBrand} ${styles.brand} focus-ring`}><BrandLogo height={40} /></Link>
+            <Link href="/" className={`${styles.mobileBrand} ${styles.brand} focus-ring`}><BrandLogo height={28} /></Link>
             <Link href="/" className={`${styles.back} focus-ring`}><ArrowLeftIcon size={15} aria-hidden="true" /> Forsíða</Link>
           </div>
           <div data-scroll-reveal="" className={styles.formContainer}>{children}</div>

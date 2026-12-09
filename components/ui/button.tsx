@@ -8,7 +8,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-accent bg-accent text-onAccent hover:bg-accent/90",
+        default: "border border-accent bg-accent text-onAccent hover:border-accentStrong hover:bg-accentStrong",
         secondary: "border border-line/15 bg-surface text-ink shadow-[0_1px_2px_rgb(var(--shadow-soft)/0.025)] hover:border-line/25 hover:bg-muted/50",
         ghost: "border border-transparent bg-transparent text-ink/60 hover:bg-muted/75 hover:text-ink",
         subtle: "border border-accent/10 bg-accent/10 text-accent hover:border-accent/20 hover:bg-accent/15",
