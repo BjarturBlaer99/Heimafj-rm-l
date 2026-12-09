@@ -103,6 +103,14 @@ export async function signupAction(_: AuthState, formData: FormData): Promise<Au
   return { message: "Ef nýr aðgangur var stofnaður færðu staðfestingarpóst. Ef þú ert þegar með aðgang skaltu skrá þig inn eða velja „Gleymt lykilorð?“." };
 }
 
+// Used on /signup when this browser is already signed in: end that session and
+// return to the signup form, rather than to the login page.
+export async function signOutForSignupAction() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/signup");
+}
+
 export async function forgotPasswordAction(_: AuthState, formData: FormData): Promise<AuthState> {
   const parsed = forgotSchema.safeParse({
     email: String(formData.get("email") ?? "")

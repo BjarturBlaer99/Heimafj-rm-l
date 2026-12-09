@@ -158,7 +158,17 @@ test("revoked users with signed JWTs can access login and signup without a redir
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("location"), null, path);
   }
-  assert.equal(app.requests.filter((path) => path === "/auth/v1/user").length, 2);
+  // Only /login asks Auth whether the session is revoked; /signup decides on the page.
+  assert.equal(app.requests.filter((path) => path === "/auth/v1/user").length, 1);
+});
+
+test("a signed-in visitor opening signup from the demo is not sent into the account", async () => {
+  const app = await createHarness();
+  const signup = await app.updateSession(app.request("/signup", app.session(await app.token())));
+  assert.equal(signup.status, 200);
+  assert.equal(signup.headers.get("location"), null);
+  const login = await app.updateSession(app.request("/login", app.session(await app.token())));
+  assert.equal(login.headers.get("location"), "https://app.example/dashboard");
 });
 
 test("legacy tokens rejected by Auth cannot pass from their cookie claims alone", async () => {
