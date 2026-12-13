@@ -479,7 +479,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
                 className={cn("focus-ring relative flex min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-md px-1 text-[10px] font-semibold transition", active ? "text-accent" : "text-ink/50 hover:text-ink")}
               >
                 {active ? <motion.span layoutId="mobile-nav-active" className="absolute inset-x-1.5 inset-y-1 rounded-md bg-accent/10" transition={{ type: "spring", stiffness: 430, damping: 34 }} /> : null}
-                <Icon className="relative z-10" size={22} weight={active ? "fill" : "regular"} />
+                <Icon className="relative z-10" size={26} weight={active ? "fill" : "regular"} />
                 <span className="relative z-10 w-full truncate text-center">{item.label}</span>
               </motion.button>
             );
@@ -502,7 +502,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
             )}
           >
             {moreOpen || mobileMoreViews.some((item) => item.id === view) ? <span className="absolute inset-x-1.5 inset-y-1 rounded-md bg-accent/10" /> : null}
-            <DotsThreeCircleIcon className="relative z-10" size={22} weight={moreOpen || mobileMoreViews.some((item) => item.id === view) ? "fill" : "regular"} />
+            <DotsThreeCircleIcon className="relative z-10" size={26} weight={moreOpen || mobileMoreViews.some((item) => item.id === view) ? "fill" : "regular"} />
             <span className="relative z-10">Meira</span>
           </motion.button>
         </div>

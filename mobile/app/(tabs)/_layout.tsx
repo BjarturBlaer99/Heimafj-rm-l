@@ -11,12 +11,13 @@ type PhosphorIcon = ComponentType<{ color?: string; size?: number; weight?: 'reg
 
 /* Web and Android tab bar (iPhone uses the native Liquid Glass bar in
  * _layout.ios.tsx). Matches the website's mobile nav (components/app-nav.tsx):
- * 21px Phosphor icon, filled when active, inside a 40x28 pill tinted accent/10. */
+ * 26px Phosphor icon (about Instagram's tab icon size), filled when active,
+ * inside a 44x32 pill tinted accent/10. */
 function TabIcon({ Icon, color, focused }: { Icon: PhosphorIcon; color: string; focused: boolean }) {
   const { colors } = useAppTheme();
   return (
     <View style={[styles.pill, focused && { backgroundColor: colors.primarySoft }]}>
-      <Icon color={color} size={21} weight={focused ? 'fill' : 'regular'} />
+      <Icon color={color} size={26} weight={focused ? 'fill' : 'regular'} />
     </View>
   );
 }
@@ -44,7 +45,7 @@ export default function TabLayout() {
           borderTopColor: colors.border,
           borderTopWidth: 1,
           // Only part of the home-indicator inset is needed below the labels.
-          height: 62 + bottomGap,
+          height: 66 + bottomGap,
           paddingBottom: bottomGap,
           paddingTop: 6,
         },
@@ -62,9 +63,9 @@ const styles = StyleSheet.create({
   pill: {
     alignItems: 'center',
     borderRadius: 8,
-    height: 28,
+    height: 32,
     justifyContent: 'center',
-    width: 40,
+    width: 44,
   },
   label: {
     fontSize: 10,
