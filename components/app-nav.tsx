@@ -250,8 +250,8 @@ export function MobileBottomNav() {
                   active ? "text-accent" : "text-ink/50 hover:bg-muted/70 hover:text-ink"
                 )}
               >
-                <span className={clsx("grid h-7 w-10 place-items-center rounded-lg", active && "bg-accent/10")}>
-                  <Icon aria-hidden="true" size={21} weight={active ? "fill" : "regular"} />
+                <span className={clsx("grid h-8 w-11 place-items-center rounded-lg", active && "bg-accent/10")}>
+                  <Icon aria-hidden="true" size={26} weight={active ? "fill" : "regular"} />
                 </span>
                 <span className="w-full truncate text-center">{item.label}</span>
               </NavigationLink>
@@ -273,8 +273,8 @@ export function MobileBottomNav() {
               setOpen(true);
             }}
           >
-            <span className={clsx("grid h-7 w-10 place-items-center rounded-lg", (open || moreActive) && "bg-accent/10")}>
-              <DotsThreeCircleIcon aria-hidden="true" size={21} weight={open || moreActive ? "fill" : "regular"} />
+            <span className={clsx("grid h-8 w-11 place-items-center rounded-lg", (open || moreActive) && "bg-accent/10")}>
+              <DotsThreeCircleIcon aria-hidden="true" size={26} weight={open || moreActive ? "fill" : "regular"} />
             </span>
             <span>Meira</span>
           </button>
