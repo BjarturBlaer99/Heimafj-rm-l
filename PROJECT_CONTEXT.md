@@ -39,7 +39,7 @@ Research recorded in [docs/design-research.md](docs/design-research.md) and [doc
 
 The owner later referenced Spesía. The conversation identified Feature Deck and F37 August as the reference fonts and discussed licensing. Free alternatives Fraunces/Jost were tried; the owner ultimately requested the old typography again. The restoration is recorded in [the typography review](docs/qa/2026-11-03/typography-review.md). Current web styling uses an Inter/system body stack and Georgia/serif headings. Do not reintroduce either experiment or imply that commercial font licenses were purchased. Exact font loading should be checked in the current CSS rather than inferred from a font-family name.
 
-Carbon icons were also tried and then explicitly reverted. Current web source uses Phosphor. Since 30 November the native app uses the same Phosphor icons through `phosphor-react-native`, with SF Symbols in the iPhone's native tab bar.
+Carbon icons were also tried and then explicitly reverted. Current web source uses Phosphor. Since 30 November the native app uses the same Phosphor icons through `phosphor-react-native`, with SF Symbols in the iPhone's native tab bar until 13 December; since then that bar uses the same Phosphor icons as 26pt images, because the owner wanted Instagram-sized tab icons and the system cannot enlarge SF Symbols there.
 
 The current visual direction uses light paper/surface tones, dark text, blue accents, restrained borders and financial tables/charts. Dark mode is implemented. Reuse tokens and shared components from [app/globals.css](app/globals.css), [tailwind.config.ts](tailwind.config.ts) and [components/ui.tsx](components/ui.tsx), instead of introducing a competing design system.
 
