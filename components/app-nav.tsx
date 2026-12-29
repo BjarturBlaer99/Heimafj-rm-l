@@ -72,7 +72,7 @@ export function DesktopSidebar({ email }: { email?: string }) {
   return (
     <aside className="fade-in app-sidebar fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col lg:flex">
       <div className="flex h-[72px] shrink-0 items-center px-6">
-        <NavigationLink href="/dashboard" aria-label="Auravit — fara á yfirlit" className="focus-ring flex items-center gap-3 rounded-lg">
+        <NavigationLink href="/dashboard" aria-label="Aurvit — fara á yfirlit" className="focus-ring flex items-center gap-3 rounded-lg">
           <BrandLogo height={32} />
         </NavigationLink>
       </div>

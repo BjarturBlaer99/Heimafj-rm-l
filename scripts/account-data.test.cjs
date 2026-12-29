@@ -101,7 +101,7 @@ test("JSON exports every account table and every page with explicit owner scopin
   const response = await fixture.GET(request(`?format=json&user_id=${OTHER}`));
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /application\/json/);
-  assert.match(response.headers.get("content-disposition"), /^attachment; filename="min-fjarmal-\d{4}-\d{2}-\d{2}\.json"$/);
+  assert.match(response.headers.get("content-disposition"), /^attachment; filename="aurvit-\d{4}-\d{2}-\d{2}\.json"$/);
   assertPrivate(response);
   const text = await response.text();
   assert.ok(!text.includes("FOREIGN SECRET"));

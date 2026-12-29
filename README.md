@@ -1,6 +1,6 @@
-# Auravit
+# Aurvit
 
-Formerly Mín fjármál. An Icelandic personal finance website built with Next.js App Router, TypeScript, Supabase Auth/Postgres, React and Recharts. The public homepage explains the product; `/demo` uses sample financial records and shares the authenticated dashboard presentation.
+Formerly Auravit and Mín fjármál. An Icelandic personal finance website built with Next.js App Router, TypeScript, Supabase Auth/Postgres, React and Recharts. The public homepage explains the product; `/demo` uses sample financial records and shares the authenticated dashboard presentation.
 
 ## Product scope
 

@@ -15,7 +15,8 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const path = request.nextUrl.pathname;
 
-  if (path === "/" || path === "/demo" || path === "/help" || path === "/privacy") {
+  // Search engines fetch robots.txt and the sitemap without a session.
+  if (path === "/" || path === "/demo" || path === "/help" || path === "/privacy" || path === "/robots.txt" || path === "/sitemap.xml") {
     return response;
   }
 

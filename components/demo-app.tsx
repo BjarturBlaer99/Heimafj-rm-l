@@ -363,7 +363,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
           type="button"
           onClick={() => navigate("overview")}
           className="focus-ring flex shrink-0 items-center gap-3 rounded-lg px-3 text-left"
-          aria-label="Auravit — fara á yfirlit"
+          aria-label="Aurvit — fara á yfirlit"
         >
           <BrandLogo height={32} />
         </button>
@@ -402,7 +402,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
             <UserCircleIcon size={20} />
             <span>Innskráning</span>
           </Link>
-          <p className="mt-5 px-3 text-[11px] text-ink/55">© 2026 Auravit</p>
+          <p className="mt-5 px-3 text-[11px] text-ink/55">© 2026 Aurvit</p>
         </div>
       </aside>
 
@@ -418,7 +418,7 @@ export function DemoApp({ marketContent, marketSummary, initialView = "overview"
           </button>
 
           <div className="hidden items-center gap-3 text-sm lg:flex" aria-label="Núverandi hluti">
-            <span className="text-ink/40">Auravit</span>
+            <span className="text-ink/40">Aurvit</span>
             <span className="text-ink/25" aria-hidden="true">/</span>
             <span className="font-semibold text-ink/75">{currentView.label}</span>
           </div>

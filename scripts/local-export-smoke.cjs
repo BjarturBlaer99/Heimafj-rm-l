@@ -16,7 +16,7 @@ async function check(name,fn){await fn();checks.push(name);console.log(`ok ${che
   const get=async format=>fetch(`${origin}/api/data/export?format=${format}`,{headers,redirect:'manual',signal:AbortSignal.timeout(15000)});
   let json,count;
   await check('JSON download includes the synthetic account and all ten data tables',async()=>{
-    const result=await get('json');assert.equal(result.status,200);assert.match(result.headers.get('content-disposition'),/attachment; filename="min-fjarmal-.*\.json"/);
+    const result=await get('json');assert.equal(result.status,200);assert.match(result.headers.get('content-disposition'),/attachment; filename="aurvit-.*\.json"/);
     assert.match(result.headers.get('cache-control'),/private, no-store/);json=await result.json();assert.equal(json.account.email,'preview@example.invalid');
     assert.equal(Object.keys(json.data).length,10);count=json.data.transactions.length;assert.ok(count>=36);
     for(const [table,rows] of Object.entries(json.data)) assert.ok(rows.every(row=>(table==='profiles'?row.id:row.user_id)===data.user.id));

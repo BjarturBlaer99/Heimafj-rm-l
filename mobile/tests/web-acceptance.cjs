@@ -365,7 +365,7 @@ async function main() {
       const button = page.getByRole('button', { name: 'Sækja gögnin mín' });
       await button.waitFor({ timeout: 20000 });
       const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), button.click()]);
-      assert.equal(download.suggestedFilename(), 'min-fjarmal-gogn.json');
+      assert.equal(download.suggestedFilename(), 'aurvit-gogn.json');
       const exportedData = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
       assert.equal(exportedData.version, 1);
       assert.equal(exportedData.account.id, userId);

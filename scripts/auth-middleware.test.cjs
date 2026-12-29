@@ -187,7 +187,7 @@ test("malformed JWTs redirect to login instead of throwing a middleware error", 
 
 test("keeps public routes accessible without a session", async () => {
   const app = await createHarness();
-  for (const path of ["/", "/demo", "/help", "/privacy", "/login", "/signup", "/forgot-password", "/reset-password", "/auth/callback"]) {
+  for (const path of ["/", "/demo", "/help", "/privacy", "/login", "/signup", "/forgot-password", "/reset-password", "/auth/callback", "/robots.txt", "/sitemap.xml"]) {
     const response = await app.updateSession(app.request(path));
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("location"), null, path);

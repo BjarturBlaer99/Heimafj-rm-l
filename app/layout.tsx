@@ -6,11 +6,11 @@ import "./globals.css";
 const description = "Tekjur, útgjöld, reikningar og sparnaður á einum stað.";
 
 export const metadata: Metadata = {
-  title: { default: "Auravit", template: "%s | Auravit" },
+  title: { default: "Aurvit", template: "%s | Aurvit" },
   description,
-  applicationName: "Auravit",
-  openGraph: { type: "website", locale: "is_IS", siteName: "Auravit", title: "Auravit", description },
-  twitter: { card: "summary_large_image", title: "Auravit", description }
+  applicationName: "Aurvit",
+  openGraph: { type: "website", locale: "is_IS", siteName: "Aurvit", title: "Aurvit", description },
+  twitter: { card: "summary_large_image", title: "Aurvit", description }
 };
 
 export const viewport: Viewport = {

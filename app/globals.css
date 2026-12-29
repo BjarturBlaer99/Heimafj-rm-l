@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  /* Auravit plum palette (9 December 2026). Hex values in comments. */
+  /* Aurvit plum palette (9 December 2026). Hex values in comments. */
   --color-ink: 40 35 32; /* #282320 warm charcoal */
   --color-accent: 89 13 61; /* #590D3D deep plum */
   --color-accent-strong: 67 9 46; /* #43092E dark plum, button hover */

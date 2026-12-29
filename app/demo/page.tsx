@@ -4,10 +4,12 @@ import { DemoApp } from "@/components/demo-app";
 import { DataSectionLoading } from "@/components/data-section-loading";
 import { MarketDataSection } from "@/components/market-data-section";
 import { getMarketSnapshot } from "@/lib/market-data";
+import { publicSiteOrigin } from "@/lib/public-site";
 
 export const metadata: Metadata = {
   title: "Sýningarútgáfa",
-  description: "Prófaðu Auravit með sýnigögnum, án innskráningar."
+  description: "Prófaðu Aurvit með sýnigögnum, án innskráningar.",
+  alternates: { canonical: `${publicSiteOrigin()}/demo` }
 };
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

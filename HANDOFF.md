@@ -1,4 +1,4 @@
-# Auravit (formerly Mín fjármál) — project handoff
+# Aurvit (formerly Auravit and Mín fjármál) — project handoff
 
 Initially prepared **19 November 2026**, expanded into the four-document migration package **23 November 2026**, Atlantic/Reykjavik. Read [CLAUDE.md](CLAUDE.md) for permanent implementation rules, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for product requirements and rationale, and [INFRASTRUCTURE.md](INFRASTRUCTURE.md) for systems, environment variables and database contracts.
 
