@@ -122,7 +122,7 @@ The owner's chosen near-term native goal was **“ready to test on my iPhone”*
 
 Repeated full Expo Go exits led to SDK compatibility work. After the SDK 58 upgrade, the owner reported that the app stayed open but showed Unmatched Route. The guard/route fix has regression coverage and was confirmed on a physical iPhone on 25 November. Do not confuse that with completed native acceptance. The 1,000 kr. contribution/date/top-message and export-to-Files tests were repeatedly deferred, not passed.
 
-Domain purchase (`minfjarmal.is`) and signed distribution are deferred. Monetization, household sharing, bank synchronization and a full native parity roadmap have not been agreed. Persistent import history/undo and automatic recurring transactions are possible improvements mentioned in audit work, not promises or completed features.
+Domain purchase and signed distribution are deferred; `minfjarmal.is` was the wish before the product became Aurvit, and no Aurvit domain has been chosen. Monetization, household sharing, bank synchronization and a full native parity roadmap have not been agreed. Persistent import history/undo and automatic recurring transactions are possible improvements mentioned in audit work, not promises or completed features.
 
 On 23 November the owner requested publishing the iPhone app to GitHub for the Claude migration. Its source, assets, lockfile and tests were published on `codex/ios-app-handoff` (commit `1963654`) and merged into `main` on 30 November (PR #7). This is a source-code handoff, not an App Store or production-web release. The four migration documents accompany the branch. Private environment configuration must be supplied separately.
 

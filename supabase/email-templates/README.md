@@ -1,5 +1,7 @@
 # Email-link rollout
 
+**Status, 29 December 2026:** both templates and subjects below are live in the production Supabase project and use the Aurvit name. Step 6 (real emails opened in another browser) is still to be done. The dashboard does not follow this folder, so change both together.
+
 Deploy the callback code before changing these templates in Supabase Authentication → Emails. Until then leave the live templates unchanged. Changing templates first would send links the old production callback cannot process.
 
 1. Apply `../import-deduplication-update.sql` before deploying the new importer. It adds a nullable key and unique index; it does not rewrite existing transactions.
