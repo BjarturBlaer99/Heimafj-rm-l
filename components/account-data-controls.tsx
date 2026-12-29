@@ -19,7 +19,7 @@ export function AccountDataControls({ requestedAt, supportEmail }: { requestedAt
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = `min-fjarmal-${new Date().toISOString().slice(0, 10)}.${format}`;
+      link.download = `aurvit-${new Date().toISOString().slice(0, 10)}.${format}`;
       document.body.appendChild(link);
       link.click();
       link.remove();

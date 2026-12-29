@@ -5,11 +5,13 @@ import { InvoiceIcon } from "@phosphor-icons/react/dist/ssr/Invoice";
 import { PiggyBankIcon } from "@phosphor-icons/react/dist/ssr/PiggyBank";
 import { ReceiptIcon } from "@phosphor-icons/react/dist/ssr/Receipt";
 import { BrandLogo } from "@/components/brand-mark";
+import { publicSiteOrigin } from "@/lib/public-site";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Auravit" },
-  description: "Tekjur, útgjöld, reikningar og sparnaður á einum stað."
+  title: { absolute: "Aurvit" },
+  description: "Tekjur, útgjöld, reikningar og sparnaður á einum stað.",
+  alternates: { canonical: publicSiteOrigin() }
 };
 
 const features = [
@@ -28,7 +30,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <header data-scroll-reveal="" className={styles.header}>
-        <Link href="/" className={`${styles.brand} focus-ring`} aria-label="Auravit – forsíða"><BrandLogo height={32} /></Link>
+        <Link href="/" className={`${styles.brand} focus-ring`} aria-label="Aurvit – forsíða"><BrandLogo height={32} /></Link>
         <nav className={styles.nav} aria-label="Aðalvalmynd">
           <Link href="/demo" className={`${styles.demoNav} focus-ring`}>Sýnigögn</Link>
           <Link href="/login" className={`${styles.login} focus-ring`}>Innskráning</Link>

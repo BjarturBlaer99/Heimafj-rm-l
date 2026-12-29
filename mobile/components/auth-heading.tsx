@@ -5,7 +5,7 @@ import { Fonts } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
 /* Website auth form header (components/auth-form.module.css): logo, Georgia
- * title and muted description. The website's "Auravit" eyebrow is left out
+ * title and muted description. The website's "Aurvit" eyebrow is left out
  * here because the logo directly above already spells the name. */
 export function AuthHeading({ description, title }: { title: string; description?: string }) {
   const { colors } = useAppTheme();

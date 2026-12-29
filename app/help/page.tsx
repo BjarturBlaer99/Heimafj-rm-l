@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { InformationPage } from "@/components/information-page";
 import { privacyContact } from "@/lib/privacy-config";
+import { publicSiteOrigin } from "@/lib/public-site";
 
-export const metadata = { title: "Leiðbeiningar og aðstoð" };
+export const metadata = { title: "Leiðbeiningar og aðstoð", alternates: { canonical: `${publicSiteOrigin()}/help` } };
 
 export default function HelpPage() {
   const supportEmail = process.env.SUPPORT_EMAIL || privacyContact.email;
