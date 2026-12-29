@@ -42,7 +42,7 @@ There is no current Prisma/SQLite data store, Vite web runtime, general-purpose 
 | Development Supabase ref | `bqpmkvgpedtasrbxtirs` |
 | Native scheme / app IDs | `minfjarmal`; iOS bundle and Android package `is.minfjarmal.app` |
 | Native Expo slug | `min-fjarmal-mobile` |
-| Desired custom domain | `minfjarmal.is`, deferred; no verified purchase or DNS configuration |
+| Custom domain | None. `minfjarmal.is` was wanted before the rename; `aurvit.is` had no registration record on 29 December. Not decided |
 
 The Vercel IDs come from local `.vercel/project.json`; they are identifiers, not credentials. GitHub permissions, repository visibility, remote tip, branch protection, CI settings and the current production branch mapping were not retrieved live. Earlier releases used `main` and/or candidate promotion; inspect current wiring before a push.
 
@@ -169,7 +169,23 @@ Supabase handles email/password authentication. The web uses cookie-based SSR se
 
 The owner previously received reset emails that landed at login rather than reset-password. The web callback and templates were updated to route through the application callback and use `token_hash`/OTP verification, while preserving supported legacy flows. This removes reliance on an original browser's PKCE verifier for the new web email link format. Allow only safe intended destinations and preserve recovery state; a recovery session must not be redirected straight into ordinary app navigation.
 
-Templates and rollout details are in [supabase/email-templates/README.md](supabase/email-templates/README.md), [confirm-signup.html](supabase/email-templates/confirm-signup.html) and [reset-password.html](supabase/email-templates/reset-password.html). The owner confirmed successful reset/dashboard access and signup on 9 October. Cross-device and reused live links were not separately confirmed. SMTP provider, delivery guarantees and current Auth dashboard settings were not retrieved.
+Templates and rollout details are in [supabase/email-templates/README.md](supabase/email-templates/README.md), [confirm-signup.html](supabase/email-templates/confirm-signup.html) and [reset-password.html](supabase/email-templates/reset-password.html). The owner confirmed successful reset/dashboard access and signup on 9 October. Cross-device and reused live links were not separately confirmed. SMTP and Auth dashboard settings were read on 29 December; see below. Delivery to real inboxes is still not confirmed.
+
+### Production Supabase settings (read in the dashboard on 29 December 2026)
+
+| Setting | Value |
+| --- | --- |
+| Plan and backups | Free plan, which has no project backups |
+| Signup | New signups allowed, email confirmation required; anonymous sign-in and manual linking off; email is the only provider |
+| Email delivery | Custom SMTP through Brevo (`smtp-relay.brevo.com`, port 587); sender name "Aurvit"; sender is the owner's Gmail address |
+| Email limits | 30 emails an hour; at least 60 seconds between emails to the same user |
+| Links | Site URL `https://minfjarmal.vercel.app`; nine redirect URLs covering the live site, `supabase-personal-finance.vercel.app` and `localhost:5173` |
+| Templates | "Confirm sign up" and "Reset password" match `supabase/email-templates/` |
+
+- The dashboard does not follow the repository: a template change must be made in both places. When saving SMTP settings, leave the password field empty to keep the stored password.
+- Gmail addresses cannot be authenticated in Brevo, which [warns that mail from free addresses is likely to be rejected](https://help.brevo.com/hc/en-us/articles/17286219877778-FAQs-About-domain-authentication-Brevo-code-DKIM-DMARC). The fix is a domain the owner controls, authenticated in Brevo and used as the sender.
+- None of the redirect URLs is the iPhone app's `minfjarmal://` scheme, and both templates link to the website. A confirmation or reset link requested in the app is therefore expected to open the website, not the app (read from the settings and templates, not tested). Decide this before a signed app release.
+- Security Advisor: no errors, six warnings. Four say that the trigger functions `handle_new_user()` and `apply_savings_contribution()` can be executed by public and signed-in roles; both return `trigger`, so they cannot be called directly, and revoking EXECUTE would clear the warnings. The others are a mutable `search_path` on `set_updated_at` and leaked-password protection being off. None has been changed.
 
 Deploy compatible callback code before changing templates. Already-sent links survive a deployment and matter during rollback. Do not print full callback URLs, recovery codes or tokens in logs/docs. For testing, use the owner's authorized sample account and let the owner choose credentials; historic mailbox access does not authorize new outbound mail during this documentation task.
 
@@ -183,7 +199,8 @@ Native uses PKCE helpers, crypto support, URL handling and SecureStore-backed ch
 | LCE / IS-Macro API | `https://www.lce.is/api/fixed-income` for policy/FX source data | Current availability not tested for this package |
 | Central Bank of Iceland | `https://sedlabanki.is/xmltimeseries/Default.aspx` policy-rate fallback | External dependency, not a guaranteed feed |
 | TradingView | Opt-in attributed stock/ETF widgets in isolated iframe | Preserve consent/revocation and avoid sending private finance data |
-| Supabase | Auth, relational account records and RPCs | Live region/retention/backup/SMTP details need verification |
+| Supabase | Auth, relational account records and RPCs | Free plan without backups (29 December); region and retention need verification |
+| Brevo | SMTP relay for Supabase Auth emails | Sender is a Gmail address, which Brevo cannot authenticate; delivery not confirmed |
 | Vercel | Next.js web hosting/builds | Current project settings and operational retention not exported |
 | Expo | Development bundling/phone preview and tunnel | Not a production iOS distribution pipeline |
 
