@@ -222,7 +222,7 @@ Rollback must consider web code, database compatibility and already-sent emails 
 
 ### Native setup and the current interruption
 
-Work inside `mobile/` with its own `npm ci`. Its current manifest targets Expo SDK 58, Router 58, React Native 0.88.1 and React 19.3.0. The recorded resolved Expo version is 58.0.25; use the native lockfile for exact resolution. Native scripts include `npm test`, `npm run typecheck`, `npm run lint`, `npm run start:tunnel` (Expo Go, port 8082), and platform starts. Run Expo Doctor after compatibility changes and verify iOS export when relevant.
+Work inside `mobile/` with its own `npm ci`. Its current manifest targets Expo SDK 58, Router 58, React Native 0.88.2 and React 19.3.0. The resolved Expo version on 29 December is 58.1.5; use the native lockfile for exact resolution. Native scripts include `npm test`, `npm run typecheck`, `npm run lint`, `npm run start:tunnel` (Expo Go, port 8082), and platform starts. Run Expo Doctor after compatibility changes and verify iOS export when relevant.
 
 The owner confirmed Expo Go 58.0.5. SDK 57 is obsolete for this continuation. After upgrade the app stayed open but showed Unmatched Route. Explicit protected-route fallback and auth anchor fixes were merged and confirmed on a physical iPhone on 25 November; the redesigned app ran there on 30 November. HANDOFF.md section 0 has the latest status.
 

@@ -30,7 +30,7 @@ The operator-confirmed public contact is **Bjartur Blær Gunnlaugsson**, **bjart
 | Web graphics | Phosphor icons, Recharts, Motion and the existing scroll-reveal implementation |
 | Backend | Supabase Auth, Postgres/PostgREST, RLS, SQL triggers/functions; Next.js server actions and route handlers |
 | Validation | Zod and domain-specific validation/format helpers |
-| Native app | Expo SDK 58, React Native 0.88.1, React 19.3.0, Expo Router; own `mobile/package-lock.json` |
+| Native app | Expo SDK 58, React Native 0.88.2, React 19.3.0, Expo Router; own `mobile/package-lock.json` |
 | Hosting/source | Existing GitHub repository and Vercel project; identifiers and dated release evidence are in HANDOFF.md |
 
 This is not a Vite application, a Prisma-backed service, or a Supabase Edge Functions architecture. Do not resurrect old `src/`, `prisma/`, SQLite, or Vite paths from stale instructions. No separate general-purpose backend server is required for the web app.
@@ -72,7 +72,7 @@ mobile/                      Independent Expo application
 - `mobile/providers/auth-provider.tsx` coordinates sessions and recovery links. `mobile/lib/supabase.ts` uses native Expo Crypto for PKCE and rejects the production project during development.
 - Native sessions use chunked SecureStore persistence with migration from old AsyncStorage, serialized writes, and logout protection. Preserve those guarantees; do not replace them with plaintext session storage.
 - The SDK supported by installed Expo Go must match the project's SDK. Verify both before investigating another launch failure. A bundle build or Expo Doctor pass does not prove that an iPhone screen works.
-- Preserve explicit protected-route redirect targets in `mobile/app/_layout.tsx`. The `(auth)` group has no index screen; redirecting to the group alone can yield Unmatched Route. Recovery sessions must go to `/reset-password`, not finance screens.
+- Preserve explicit protected-route redirect targets in `mobile/app/_layout.tsx`. The `(auth)` group has no index screen; redirecting to the group alone can yield Unmatched Route. Recovery sessions must go to `/reset-password`, not finance screens. Router 58.1 warns in development that link values in `redirectTo` are deprecated; if you move to route names, name the sign-in screen explicitly and keep `tests/routing.test.cjs` passing.
 - Native in-app icons are the website's Phosphor icons (`phosphor-react-native`, imported one by one in `components/ui/icons.tsx`) drawn through `react-native-svg`. On iOS the tab bar is the system tab bar from Expo Router `NativeTabs` (`app/(tabs)/_layout.ios.tsx`); its icons are the same Phosphor icons as 26pt template PNGs in `mobile/assets/images/tabs/` (since 9 December, at the owner's request for Instagram-sized icons; SF Symbols there cannot be resized), and iOS 26 draws it with Liquid Glass. Tab icons are 26px on every bar (iPhone, Android/web, the website's and demo's phone menus). Web and Android use the custom bar in `app/(tabs)/_layout.tsx`. The old Material Icons renderer (`components/ui/icon-symbol*`) is no longer used by any screen. Do not mount expo-symbols `SymbolView` components casually; see the crash history in HANDOFF.md. The redesigned app and the native tab bar ran on a physical iPhone on 30 November (user-confirmed).
 - The native look mirrors the website: `mobile/constants/theme.ts` copies the web colour tokens (light and dark), Georgia page titles and radii from `app/globals.css`. Keep them in sync when the web tokens change.
 

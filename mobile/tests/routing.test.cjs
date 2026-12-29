@@ -1,15 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const Module = require('node:module');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
+
+// GuardContext reaches these two through Router's navigation code. Neither loads in plain Node,
+// and neither decides a redirect: app config is empty, and react-native-web stands in for native.
+const loadModule = Module._load;
+Module._load = function (id, ...rest) {
+  if (id === 'expo-constants') return { __esModule: true, default: { expoConfig: {} } };
+  return loadModule.call(this, id === 'react-native' ? 'react-native-web' : id, ...rest);
+};
 const { getRoutes } = require('expo-router/build/getRoutes');
 const { getReactNavigationConfig } = require('expo-router/build/getReactNavigationConfig');
 const { getStateFromPath } = require('expo-router/build/fork/getStateFromPath');
-const { GuardContextProvider, useGuardRedirect } = require('expo-router/build/layouts/GuardContext');
+const { GuardContextProvider, useResolvedGuard } = require('expo-router/build/layouts/GuardContext');
+Module._load = loadModule;
 
 const appDir = path.join(__dirname, '../app');
 const Stack = Object.assign(() => null, { Protected: () => null, Screen: () => null });
@@ -68,7 +78,7 @@ function navigation(auth) {
   }
   function redirectFor(routeName) {
     let target;
-    function Probe() { target = useGuardRedirect(routeName); return null; }
+    function Probe() { target = useResolvedGuard({ routeName })?.href; return null; }
     renderToStaticMarkup(React.createElement(GuardContextProvider, { node, guardedRedirects: guards }, React.createElement(Probe)));
     return target;
   }
